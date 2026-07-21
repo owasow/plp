@@ -1,0 +1,18 @@
+%% plp.sty --- Pragmatic Literate Programming macros. Inert; Overleaf / arXiv / journal-safe.
+%%
+%%   \pin{value}{handle}      renders `value`; `handle` is a citation key into pin_provenance.csv.
+%%   \hardcode{value}{reason} renders `value`; `reason` is a greppable demarcation (no computation link).
+%%
+%% Both compile with NO R and NO manifest present: pure LaTeX that prints the first argument.
+%% The reproducibility discipline lives on the author's side (the manifest + a round-trip check), not here.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{plp}[2026/07/21 v0 Pragmatic Literate Programming macros]
+
+\providecommand{\pin}[2]{#1}
+\providecommand{\hardcode}[2]{#1}
+
+%% Optional drafting aid: tint pins/hardcodes to see coverage at a glance (needs \usepackage{xcolor}).
+%% Comment out for submission.
+%% \renewcommand{\pin}[2]{\textcolor{blue}{#1}}
+%% \renewcommand{\hardcode}[2]{\textcolor{orange}{#1}}
+\endinput

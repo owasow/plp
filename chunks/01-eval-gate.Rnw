@@ -1,0 +1,14 @@
+%% chunks/01-eval-gate.Rnw --- setup chunk: eval-gate the heavy, data-dependent chunks.
+%% Place near the top of your .Rnw. Data present (local) -> analysis chunks run; data absent
+%% (Overleaf, arXiv, a coauthor's laptop) -> they SKIP, and the document is carried by committed
+%% \input assets + \pin literals / \Sexpr{pin("...")} values.
+
+<<setup, echo=FALSE, message=FALSE, warning=FALSE>>=
+## TRUE locally (data present), FALSE where it is not (e.g. Overleaf).
+not_on_overleaf <- file.exists("data/analysis.rds")   # <-- point at your real data file
+library(knitr)
+opts_chunk$set(eval = not_on_overleaf, echo = FALSE, message = FALSE, warning = FALSE)
+@
+
+%% Heavy analysis chunks below inherit eval = not_on_overleaf and skip when data is absent.
+%% The provenance-load chunk (02) overrides this with eval = TRUE so it runs EVERYWHERE.

@@ -1,0 +1,17 @@
+%% chunks/03-usage.Rnw --- four ways to report a number in prose, one stability continuum.
+%% Requires \usepackage{plp}. LIVE needs the data; WARM/PIN need only the manifest; LEAVE needs nothing.
+
+% LIVE (hot): compute inline from the full data. Correct by construction; fails where data is absent.
+The mean was $\Sexpr{round(mean(x), 2)}$.
+
+% WARM: read the value from the manifest by handle (works on Overleaf via chunk 02).
+The ACME through fear was $\Sexpr{pin("acme_fear")}$.
+
+% PIN (cold): a literal written into the prose from the manifest. Pure LaTeX; submission-safe; value visible.
+The ACME through fear was \pin{-0.033}{acme_fear}.
+
+% HARDCODE: a deliberate, stable-but-changeable literal; greppable, unlinked.
+We treat \hardcode{0.05}{alpha convention} as the significance threshold.
+
+% LEAVE: a fixed fact, no markup.
+Data are from the 2018--2020 panel.

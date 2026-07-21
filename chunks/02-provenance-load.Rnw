@@ -1,0 +1,11 @@
+%% chunks/02-provenance-load.Rnw --- read the manifest, define pin(). Base R only, so it runs on
+%% Overleaf with no package installs. eval = TRUE always: it needs only the committed CSV.
+
+<<provenance, echo=FALSE, eval=TRUE>>=
+.prov <- utils::read.csv("pin_provenance.csv", colClasses = "character")
+.pv   <- stats::setNames(.prov$value, .prov$handle)
+pin   <- function(h) {                                    # warm accessor; mirrors the \pin{}{} macro
+  if (!h %in% names(.pv)) stop("unknown pin handle: ", h) # a typo'd handle FAILS the build
+  unname(.pv[h])
+}
+@
