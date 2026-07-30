@@ -1,47 +1,77 @@
-# Recipe: externalizing tables
+# Recipe: externalizing tables (self-externalizing wrappers)
 
-**Question.** A regression or summary table is built by the analysis. How do I get it into the
-manuscript the PLP way — so it renders without rerunning the analysis, survives Overleaf, and
-stays checkable?
+**Question.** A manuscript builds two ways — *warm* (local: runs the analysis) and *cold/static*
+(Overleaf, arXiv, a coauthor: renders committed artifacts, no data). How do I get every table out to a
+committed `.tex` for the cold `\input` path, DRY-ly, without a fragile global hook that captures and
+strips knitr's framed output?
 
-**Status.** Draft — first pass, generalized from the *emotions-paper* deployment. Refine as
-later projects stress it.
+**Status.** Promoted from the *black_education* deployment (2026-07-30). Supersedes the earlier
+speculative draft of this recipe.
 
-## The pattern: a table is a pinned artifact
+## The pattern: a table is a pinned artifact — the table writes its own file
 
-A pinned *number* is a committed literal bound by reference to its source. A table is the same
-move one level up: the analysis writes a **committed `.tex` fragment**, and the manuscript binds
-to it **by reference** with `\input` — never by pasting the table body into the prose.
+A pinned *number* is a literal bound by reference to its source. A table is the same move one level up:
+the analysis writes a **committed `.tex` fragment** and the manuscript binds to it **by reference** with
+`\input`. The design question is *where the write happens.* Two patterns, both witnessed:
 
-1. **Generate.** The analysis script renders the table to a LaTeX fragment (stargazer,
-   `kableExtra::save_kable()`, `xtable`, or a project helper such as `write_paper_table()`) and
-   writes it into a tracked `tables/` directory — e.g. `tables/tbl_app_county.tex`. The fragment
-   is the table/float itself, not a full document.
-2. **Commit** the `.tex` fragment. Because it is text, git diffs it: a changed coefficient is a
-   visible one-line diff — the table-level analog of a pinned number moving.
-3. **Bind by reference** from the manuscript:
-   ```latex
-   \input{tables/tbl_app_county.tex}
-   ```
-   In a knitr `.Rnw`, an `include=FALSE` stub can regenerate the fragment locally when the data
-   is present, then `\input` the committed copy — so Overleaf, which lacks the data, still
-   compiles from the committed `.tex`.
+- **Explicit** — a helper called at the site with an out-path (`write_paper_table(model, "tab_x.tex")`).
+  Simple; the path is visible but hand-typed, so it can typo or drift from the chunk.
+- **Self-externalizing (recommended)** — push the write *into the table wrappers you already call*, and
+  let each **self-name its file from the chunk label**. No out-path to maintain, and the name can't drift
+  from the code that made it (see [derived-names-as-join-keys.md](derived-names-as-join-keys.md)).
 
-The table now renders everywhere the fragment travels (Overleaf, arXiv, a coauthor's laptop),
-with no data and no recompute — the pin guarantee, at table scope.
+### The self-externalizing wrapper
 
-## Open questions (resolve as projects hit them)
+Your table wrappers (`star0` / `kable0` / `stargazer0` — whatever renders a table in your project) each
+call one helper on the way out:
 
-- **Table cells vs. the manifest.** An in-text `\pin`ned estimate and the same estimate in a
-  stargazer cell can arrive by two code paths. Do they get reconciled? (Candidate: the table
-  generator also `pin_record()`s its headline cells, so the manifest covers both.)
-- **Rounding / formatting ownership.** The fragment freezes formatting the way a pin freezes a
-  displayed value — the same "decide the display once" discipline. Worth stating explicitly.
-- **Figures** are the same shape (`\includegraphics` of a committed `.pdf`/`.png` + provenance).
-  Probably a sibling recipe rather than part of this one.
+```r
+externalize_table <- function(latex, label = knitr::opts_current$get("label")) {
+  warm  <- isTRUE(get0("not_on_overleaf", ifnotfound = TRUE))   # the eval-gate flag (see chunks/01)
+  shown <- !isFALSE(knitr::opts_current$get("include"))         # don't externalize a hidden table
+  if (warm && shown && isTRUE(knitr::is_latex_output()) &&
+      !is.null(label) && nzchar(label)) {
+    writeLines(as.character(latex),
+               here::here("tables", paste0(label, ".tex")))     # self-named from the chunk label
+    assign(label, TRUE, envir = .tables_externalized)           # tell the coverage-net it's handled
+  }
+  invisible(latex)
+}
+```
+
+The warm build writes `tables/<label>.tex` as a side effect of rendering; the cold build simply
+`\input{tables/<label>.tex}`. The chunk hook shrinks to **cold-`\input` + a warm coverage-net**, and —
+crucially — never returns knitr's raw framed output (see gotcha 4).
+
+## Gotchas (the reason to read this instead of reinventing it)
+
+1. **`include` guard.** Externalize only when `!isFALSE(opts_current$get("include"))`. Otherwise an
+   `include=FALSE` (hidden) table still writes a file the cold hook `\input`s — so the static build
+   *shows* a table the warm build hides. Silent divergence between modes.
+2. **Coverage net.** A table built with a *bare* `knitr::kable()` (not your wrapper) won't self-externalize
+   and then goes missing from the cold build. Keep a hook fallback that catches un-externalized tables,
+   tracked via the `.tables_externalized` environment so it skips the ones the wrappers already handled.
+3. **Clean LaTeX extraction.** `as.character()` on a kableExtra object yields clean LaTeX; a stargazer
+   object must be captured via `capture.output()`.
+4. **Never return raw framed output.** Returning knitr's framed `x` inline while writing a *stripped*
+   version to file makes the two modes drift — an orphaned `\end{kframe}` broke every warm build for 8
+   days. Produce the artifact *once* and have both modes consume that same production. This is the general
+   invariant: see [single-source-of-artifact.md](single-source-of-artifact.md).
+
+## Open questions
+
+- **Reconcile the two patterns.** The explicit `write_paper_table()` variant lives in other projects
+  (e.g. the panel-survey pipeline); a complete recipe should diff the two and say when each is preferable.
+- **Table cells vs. the manifest.** A `\pin`ned in-text estimate and the same estimate in a table cell can
+  arrive by two code paths — candidate: the wrapper also `pin_record()`s its headline cells.
+- **Rounding / formatting ownership.** The fragment freezes formatting the way a pin freezes a displayed
+  value — the same "decide the display once" discipline; worth stating explicitly.
+- **Figures** are the same shape (`ggsave` a committed file + `\includegraphics`); they already obey
+  single-source-of-artifact, which is *why* they never drifted.
 
 ## Provenance
 
-Migrated from: emotions-paper deployment (analysis writes `tables/*.tex`; `main.Rnw` binds them
-with `include=FALSE` stubs + `\input{tables/...}`). First written: 2026-07-30. *Verify the helper
-name and paths against the current pipeline before treating this as settled.*
+Migrated from: black_education @ `d922f22` (wrappers) — `code/black_educ_packages.R`, hook in
+`docs/black_education_2026-07-30.Rnw`, project guide `notes/table_style_guide.md`. First promoted:
+2026-07-30. Wrapper names (`star0`/`kable0`) are project-local; the label-as-filename pattern is the
+reusable part. *Second witness (panel-survey `write_paper_table()`) not yet reconciled.*

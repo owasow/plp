@@ -20,11 +20,16 @@ When you migrate an insight back:
 
 | recipe | question it answers | status |
 |---|---|---|
-| [externalizing-tables.md](externalizing-tables.md) | How do I get a table out of the analysis and into the manuscript, PLP-style? | draft — first migration |
+| [externalizing-tables.md](externalizing-tables.md) | How do I externalize every table to a committed `.tex`, DRY-ly, for a warm/cold dual-mode build? | promoted (black_education) |
+| [single-source-of-artifact.md](single-source-of-artifact.md) | How do I keep a warm/cold dual-mode build from silently drifting? | promoted (black_education) |
+| [derived-names-as-join-keys.md](derived-names-as-join-keys.md) | If I name an externalized artifact by its chunk label, am I losing provenance? | promoted (black_education) |
+
+*(These three came in together from one project pass — the tables mechanism, the invariant it depends on,
+and the naming scheme that carries its provenance.)*
 
 ## Candidate recipes (not yet written)
 
 - **Eval-gating on Overleaf** — which chunks to switch off, and how `pin()` carries the rest.
-- **Figures** — the `\includegraphics` analog of a pin (committed artifact + provenance).
 - **Retrofitting an existing manuscript** — finding the hand-typed numbers to pin.
 - **The round-trip drift check** — the build flags a pinned value that no longer matches its source.
+- **Figures** — largely covered by single-source-of-artifact; a short figure-specific recipe if it earns one.
