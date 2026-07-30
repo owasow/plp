@@ -1,0 +1,61 @@
+---
+title: "PLP minimal example"
+subtitle: "One number, five ways to report it"
+output:
+  pdf_document:
+    includes:
+      in_header: header.tex
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+
+## --- Provenance load (base R; mirrors chunks/02-provenance-load.Rnw). --------
+## Runs EVERYWHERE: it needs only the committed CSV, not the analysis data.
+.prov <- utils::read.csv("pin_provenance.csv", colClasses = "character")
+.pv   <- stats::setNames(.prov$value, .prov$handle)
+pin   <- function(h) {
+  if (!h %in% names(.pv)) stop("unknown pin handle: ", h)  # a typo FAILS the build
+  unname(.pv[h])
+}
+
+## --- Eval-gate (mirrors chunks/01-eval-gate.Rnw). ---------------------------
+## TRUE where the analysis data is present; flip to FALSE to simulate Overleaf
+## or a coauthor's laptop. When FALSE the LIVE chunk skips and its number goes dark;
+## WARM + PIN still render, because they read the manifest instead of the data.
+HAVE_DATA <- TRUE
+```
+
+```{r data, eval = HAVE_DATA}
+set.seed(1)
+x <- rnorm(200, mean = 3.2, sd = 1)   # present only where the data is
+```
+
+## Five ways to report a number
+
+**LIVE** — computed inline; correct by construction, but needs the data present:
+
+> The sample mean is `r if (exists("x")) round(mean(x), 2) else "(gated off --- no data here)"`.
+
+**WARM** — read from the manifest by handle; needs only `pin_provenance.csv`:
+
+> The sample mean is `r pin("mean_x")`.
+
+**PIN** — a checkable literal written into the prose; pure LaTeX, submission-safe, value visible in the source:
+
+> The sample mean is \pin{3.24}{mean_x}.
+
+**HARDCODE** — a deliberate, unlinked literal; greppable, no computation behind it:
+
+> We treat \hardcode{0.05}{alpha convention} as the significance threshold.
+
+**LEAVE** — a fixed fact; no markup at all:
+
+> Data are simulated (n = 200).
+
+---
+
+LIVE, WARM, and PIN all print the *same* number --- three renderings of one recorded value.
+Flip `HAVE_DATA <- FALSE` in the setup chunk and re-knit: LIVE goes dark, while WARM and PIN
+still render `r pin("mean_x")`, because they read the manifest, not the data. That is the
+portability a pin buys.

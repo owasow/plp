@@ -1,4 +1,4 @@
-%% chunks/03-usage.Rnw --- four ways to report a number in prose, one stability continuum.
+%% chunks/03-usage.Rnw --- five ways to report a number in prose, one stability continuum.
 %% Requires \usepackage{plp}. LIVE needs the data; WARM/PIN need only the manifest; LEAVE needs nothing.
 
 % LIVE (hot): compute inline from the full data. Correct by construction; fails where data is absent.
