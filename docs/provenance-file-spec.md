@@ -6,6 +6,11 @@ provenance manifest mapping each reported number to its value and its origin ---
 required reading to implement): `manifest_backed_sexpr.md` and `docs/cite-your-numbers.qmd`
 §"The bibfile for numbers".
 
+> **Handle slot syntax.** A `\pin{}{}` handle is normally a key in this file. It may instead be
+> an **inline derivation** if prefixed with `=` --- `\pin{0.50}{= (hi_riot - lo_riot)/sd_riot}`
+> --- whose bare names are handles from this file, so a checker can evaluate it and compare
+> against the literal. Full ladder and rules: **`docs/pin-handle-syntax.md`**.
+
 ## Format decision
 
 - **One canonical file: `pin_provenance.csv`** --- plain UTF-8 CSV, header row, one row per reported number,

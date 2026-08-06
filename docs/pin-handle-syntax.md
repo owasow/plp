@@ -1,0 +1,114 @@
+# Pin handle syntax (v0.2) — what goes in the second slot
+
+`\pin{value}{handle}` renders `value`. The second slot declares **where the number came
+from**. This document defines what may appear there.
+
+The design rule, in one line:
+
+> **Anything may go in the handle slot. What may not happen is ambiguity about which kind of
+> thing it is.**
+
+## The ladder
+
+Five ways a number can appear in prose, in descending order of checkability. Each rung buys a
+specific class of error; you can tell an author exactly what they get for climbing.
+
+| # | form | provenance | a checker can… |
+|---|---|---|---|
+| 1 | `\Sexpr{v["acme_fear"]}` | live | nothing to check — it regenerates |
+| 2 | `\pin{-0.033}{acme_fear}` | manifest row | compare the literal to `value` in `pin_provenance.csv` |
+| **3** | `\pin{0.237}{= strong/weak - 1}` | **inline derivation** | **evaluate over manifest handles and compare to the literal** |
+| 4 | `\pin{0.237}{= strong/weak - 1}` *(handles absent)* | recipe only | record it; report as unresolved |
+| 5 | `\hardcode{0.237}{ratio of Table 3 cols 1 and 4}` | declared none | count it |
+| — | `0.237` | **undeclared** | nothing — and nothing marks it |
+
+Rungs 1, 2 and 5 already exist in the kit. **Rung 3 is the addition.**
+
+## Rung 3: the `=` form
+
+A handle beginning with `=` is an **expression**, not a lookup.
+
+```latex
+Weak ties carry a \pin{23.70}{= 100*(strong_tie/weak_tie - 1)}\% larger coefficient.
+The effect is \pin{0.50}{= (hi_riot - lo_riot)/sd_riot} standard deviations.
+```
+
+**Why this rung matters most.** A rung-2 pin binds a number that was *transcribed* from a
+table. But the errors that change conclusions are the ones computed *between* the table and
+the sentence — a ratio, a difference, a percent change, a rescaling — and those are all
+multi-term. Rung 3 is the only rung that records the arithmetic itself.
+
+### Rules
+
+1. **Pure expression.** Operators, numeric literals, manifest handles, and whitelisted
+   functions (`log`, `exp`, `abs`, `sqrt`, `round`). No assignment, no function definition,
+   no I/O, no `system`. The slot is inert at build time (below), but rung-3 handles are
+   *evaluated* by the checker, so they must be safe to evaluate.
+2. **One line.** If a derivation does not fit on one line, it belongs in the analysis script
+   and its result deserves its own handle. This is a forcing rule, not a restriction: the pin
+   slot is for the last mile, not for the analysis.
+3. **Bare names are manifest handles.** `strong_tie` means the handle `strong_tie` in
+   `pin_provenance.csv`. If a name does not resolve, the pin **degrades to rung 4** — still
+   recorded, reported as unresolved, never an error.
+4. **Prose does not belong here.** `\pin{0.237}{= ratio of the two columns}` is not an
+   expression. Use `\hardcode{0.237}{ratio of the two columns}`, which exists for exactly
+   this and is already greppable.
+
+### Never executed at build time
+
+`plp.sty` prints the first argument and ignores the second. A document must compile with no
+R, no manifest, and no network — on Overleaf, on arXiv, at a typesetter. Verification is a
+**separate pass** (`pin check`), so a build never breaks because a handle went missing.
+
+## What rung 3 catches, and what it does not
+
+Stated precisely, because the distinction is the point.
+
+**Caught — a wrong operand.** An author reports an effect as "0.86 standard deviations" but
+divided by the outcome's *mean* rather than its SD. Writing
+`\pin{0.86}{= (hi - lo)/sd_riot}` forces the denominator to be named; the checker evaluates
+it, gets 0.50, and flags the mismatch. **The rung works by making operands explicit.**
+
+**Not caught — a wrong sentence.** An author computes `strong/weak - 1 = 23.70%` correctly
+and then writes "*weak* ties have a 23.70% higher impact." The expression evaluates, the
+literal matches, and the checker is satisfied. The error is in the surrounding words.
+
+That second case needs the next idea up: **pin the predicate**, so the comparison itself is
+computed rather than asserted.
+
+```latex
+\Sexpr{if (strong_tie > weak_tie) "Strong" else "Weak"} ties carry a
+\pin{23.70}{= 100*(max(strong_tie,weak_tie)/min(strong_tie,weak_tie) - 1)}\% larger coefficient.
+```
+
+Anything a script can decide — a direction, a threshold, a comparison, a superlative — can be
+bound to its computation. **What must be hand-written is only what cannot be derived.**
+
+## Reporting: composition, not pass/fail
+
+`pin check` should report the **distribution**, not a verdict:
+
+```
+47 reported numbers
+  19  live (\Sexpr)
+  12  pinned to a manifest handle
+   6  derived, verified
+   3  derived, handles unresolved
+   4  declared hardcodes
+   3  undeclared literals
+```
+
+A threshold invites gaming; a composition does not. A manifest padded with declared hardcodes
+announces itself in the third-from-last line. This mirrors how the field treats
+pre-registration: disclosure beats a bar.
+
+## Compatibility
+
+- `plp.sty` is unchanged in behaviour — both macros still render argument one and ignore
+  argument two. A rung-3 pin compiles anywhere a rung-2 pin does.
+- Existing rung-2 pins keep working; `=` is reserved as the first character of a handle, and
+  `pin_provenance.csv` handles are snake_case, so no existing handle can collide.
+- Word and other non-text toolchains cannot use any of this. The degraded-mode guidance
+  (keep a numbers table in the script, paste from one place, mark hardcodes visibly) still
+  applies, and the composition report is still meaningful if the manifest is maintained by
+  hand.
