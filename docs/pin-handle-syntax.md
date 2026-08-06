@@ -92,12 +92,30 @@ divided by the outcome's *mean* rather than its SD. Writing
 `\pin{0.86}{= (hi - lo)/sd_riot}` forces the denominator to be named; the checker evaluates
 it, gets 0.50, and flags the mismatch. **The rung works by making operands explicit.**
 
-**Not caught — a wrong sentence.** An author computes `strong/weak - 1 = 23.70%` correctly
-and then writes "*weak* ties have a 23.70% higher impact." The expression evaluates, the
-literal matches, and the checker is satisfied. The error is in the surrounding words.
+**Not caught *automatically* — a wrong sentence.** An author computes `strong/weak - 1 =
+23.70%` correctly and then writes "*weak* ties have a 23.70% higher impact." The expression
+evaluates, the literal matches, and an arithmetic checker is satisfied. The error is in the
+surrounding words.
 
-That second case needs the next idea up: **pin the predicate**, so the comparison itself is
-computed rather than asserted.
+**But it becomes reviewable**, which it is not today. With the derivation printed beside the
+claim, any reader — coauthor, referee, copy editor, or a lint pass — can ask the obvious
+question:
+
+> "weak ties have a 23.70% higher impact" … `= 100*(strong/weak - 1)`
+> **Are you sure `strong/weak`?**
+
+Nobody can ask that of a bare literal, because the operation exists only in the author's head.
+Writing the derivation down converts a private act into a reviewable assertion. That is the
+same bargain as the rest of the kit: **not prevention, detectability.**
+
+| what catches it | wrong operand | wrong direction |
+|---|---|---|
+| evaluate expression vs literal | **yes** | no |
+| review expression vs sentence | yes | **yes** |
+| pin the predicate (below) | yes | yes, mechanically |
+
+Full mechanical coverage needs the next idea up: **pin the predicate**, so the comparison
+itself is computed rather than asserted.
 
 ```latex
 \Sexpr{if (strong_tie > weak_tie) "Strong" else "Weak"} ties carry a
