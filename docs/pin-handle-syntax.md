@@ -29,7 +29,7 @@ inline counts, dates, generated table cells.
 | 2 | `\pin{-0.033}{acme_fear}` | manifest row | compare the literal to `value` in `pin_provenance.csv` |
 | **3** | `\pin{0.237}{= strong/weak - 1}` | **inline derivation** | **evaluate over manifest handles and compare to the literal** |
 | 4 | `\pin{0.237}{= strong/weak - 1}` *(handles absent)* | recipe only | record it; report as unresolved |
-| 5 | `\hardcode{0.237}{ratio of Table 3 cols 1 and 4}` | declared none | count it |
+| 5 | `\pin{0.237}{~ ratio of Table 3 cols 1 and 4}` *or* `\hardcode{0.237}{ratio of …}` | declared none | count it |
 | — | `0.237` | **undeclared** | nothing — and nothing marks it |
 
 Rungs 1, 2 and 5 already exist in the kit. **Rung 3 is the addition.**
@@ -73,9 +73,28 @@ multi-term. Rung 3 is the only rung that records the arithmetic itself.
 3. **Bare names are manifest handles.** `strong_tie` means the handle `strong_tie` in
    `pin_provenance.csv`. If a name does not resolve, the pin **degrades to rung 4** — still
    recorded, reported as unresolved, never an error.
-4. **Prose does not belong here.** `\pin{0.237}{= ratio of the two columns}` is not an
-   expression. Use `\hardcode{0.237}{ratio of the two columns}`, which exists for exactly
-   this and is already greppable.
+4. **Prose takes `~`, not `=`.** `\pin{0.237}{= ratio of the two columns}` is not an
+   expression. Write `\pin{0.237}{~ ratio of the two columns}` — or `\hardcode{0.237}{…}`,
+   which is exactly equivalent (see below).
+
+### `\pin` as the universal tag
+
+`\pin{value}{~ reason}` and `\hardcode{value}{reason}` mean the same thing, are counted the
+same by the checker, and both remain supported. The `~` form exists so that **one macro can
+carry every case**, and that is worth more than it first appears:
+
+- **One thing to learn.** An author adopts `\pin{value}{…}` and never needs a second command.
+  The sigil, not the macro name, carries the tier.
+- **One thing to grep.** `\pin{` finds every declared number in the manuscript, hardcodes
+  included. With two macros that is two greps, and it is easy to forget the second.
+- **★ The edit path is a single field.** A number usually starts as a hardcode and gets
+  scripted later. With one macro that promotion is editing the second argument:
+  `{~ eyeballed from Table 3}` → `{= a/b - 1}` → `{acme_fear}`. With two macros you must also
+  swap the command. Small friction, but friction is what decides adoption — the whole reason
+  `\ref{}` goes unused in toolchains where it is awkward.
+
+Use `\hardcode` when you want the declaration to shout in the source; use `\pin{}{~ …}` when
+you want uniformity. Neither is deprecated.
 
 ### Never executed at build time
 

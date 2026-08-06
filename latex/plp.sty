@@ -2,8 +2,11 @@
 %%
 %%   \pin{value}{handle}      renders `value`; `handle` declares where the number came from:
 %%                              - a citation key into pin_provenance.csv        \pin{-0.033}{acme_fear}
-%%                              - or, prefixed with `=`, an inline derivation   \pin{0.50}{= (hi-lo)/sd}
-%%                                over manifest handles (see docs/pin-handle-syntax.md).
+%%                              - prefixed with `=`, an inline derivation        \pin{0.50}{= (hi-lo)/sd}
+%%                                over manifest handles
+%%                              - prefixed with `~`, a declared hardcode         \pin{0.50}{~ from Table 3}
+%%                                (equivalent to \hardcode; lets one macro tag every case)
+%%                              See docs/pin-handle-syntax.md for the full ladder.
 %%   \hardcode{value}{reason} renders `value`; `reason` is a greppable demarcation (no computation link).
 %%
 %% Both compile with NO R and NO manifest present: pure LaTeX that prints the first argument.
