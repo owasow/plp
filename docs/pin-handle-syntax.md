@@ -10,8 +10,18 @@ The design rule, in one line:
 
 ## The ladder
 
-Five ways a number can appear in prose, in descending order of checkability. Each rung buys a
-specific class of error; you can tell an author exactly what they get for climbing.
+Five ways a number can appear in prose. Each rung buys a specific class of error, so you can
+tell an author exactly what they get for climbing.
+
+**This is not a single ranking.** Two properties vary independently. `\Sexpr` cannot go
+stale, but the number is not in the source — nobody can eyeball it before a build. A pin
+shows **both** the value and the recipe, which is what makes the ordinary proofreading catch
+possible: *that number looks too big → oh, that's weak over strong.* The suspicion comes from
+the value, the diagnosis from the expression, and **neither half finds the error alone.**
+
+So `\pin{value}{= expr}` is the recommended **default for reported numbers in prose**.
+Reserve `\Sexpr` for values that must never be stale and are not individually proofread —
+inline counts, dates, generated table cells.
 
 | # | form | provenance | a checker can… |
 |---|---|---|---|
@@ -23,6 +33,19 @@ specific class of error; you can tell an author exactly what they get for climbi
 | — | `0.237` | **undeclared** | nothing — and nothing marks it |
 
 Rungs 1, 2 and 5 already exist in the kit. **Rung 3 is the addition.**
+
+### The duplication is deliberate
+
+`\pin{23.70}{= 100*(strong/weak - 1)}` stores one quantity twice, which offends the instinct
+never to repeat what can be computed. The second copy is not waste — **it is a check digit.**
+Two representations in different notations that must agree; disagreement is mechanically
+detectable and diagnostic (either the data moved and the literal is stale, or the derivation
+is mis-stated). This is double-entry bookkeeping applied to prose: controlled redundancy is
+how you make error visible in a system where errors are inevitable and inspection is
+expensive.
+
+A pin is therefore not a degraded `\Sexpr`. It is `\Sexpr` **plus a check digit** — and one
+legible to a human as well as a machine.
 
 ## Rung 3: the `=` form
 
