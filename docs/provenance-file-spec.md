@@ -36,7 +36,7 @@ required reading to implement): `manifest_backed_sexpr.md` and `docs/cite-your-n
 
 | column | required | what it is | example |
 |---|---|---|---|
-| `handle` | yes | unique citation key (the join key); snake_case, descriptive; one per *displayed* number | `acme_fear` |
+| `handle` | yes | unique citation key (the join key); snake_case, descriptive; one per *displayed* number — **plus one per quantity any `\pin` predicate references**, displayed or not (see `claim-manifest-spec.md`) | `acme_fear` |
 | `value` | yes | the number **exactly as it should appear in prose** (already rounded/formatted by the script) | `-0.033` |
 | `note` | yes | plain-English description --- this is the human-readable half | `ACME via fear (mediation effect)` |
 | `script` | yes | relative path of the file that produced it | `code/03_supplementary_analyses.R` |

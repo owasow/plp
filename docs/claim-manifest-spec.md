@@ -43,7 +43,8 @@ The coefficient is \pin{-0.033}{acme_fear}.
 The gap is \pin{0.237}{= strong_tie/weak_tie - 1}.
 
 % verbal, inline predicate        -> evaluate, require TRUE
-The effect is \pin{not statistically significant}{= p_civil >= 0.05}.
+%   note: p_civil_m3 is a HANDLE in the manifest, not a local variable
+The effect is \pin{not statistically significant}{= p_civil_m3 >= 0.05}.
 
 % verbal, manifest-backed         -> look up, require holds = TRUE
 In Sandwich and Guildford, the working class gives
@@ -56,6 +57,60 @@ Numeric result → compare. Boolean result → must be `TRUE`.
 **Prefer the manifest-backed form for real claims.** A compound predicate inlined into a
 sentence destroys the prose it is meant to protect — which is exactly why slot 2 accepts a
 handle.
+
+## ★★ Operands must be handles, not bare variables
+
+Omar, 2026-08-06: *"simplest story is `p` is a variable but of course we won't have unique `p`
+for every sentence… so this doesn't quite have provenance."*
+
+Correct, and my examples above were the cause. **`= p < 0.05` is not a check.** `p` is a
+transient local; a paper has dozens of them; nothing says which model, which coefficient,
+which specification. A predicate over unbound names is a comment that looks like code.
+
+The rule, stated properly:
+
+> **Every operand in a predicate must be a handle in `pin_provenance.csv`.** Handles are
+> globally unique and carry `script` / `script_version` / `source` / `generated`. That is what
+> gives the predicate provenance — the same property `\pin{-0.033}{acme_fear}` has, and for
+> the same reason.
+
+```latex
+% NOT a check -- `p` resolves to nothing
+\pin{not statistically significant}{= p >= 0.05}
+
+% a check -- every name is a manifest row with its own provenance
+\pin{not statistically significant}{= p_civilrights_m3 >= 0.05}
+```
+
+### ★ The consequence: the manifest outgrows "displayed numbers"
+
+`provenance-file-spec.md` currently says **one row per *displayed* number**. Claims break that
+assumption, because a claim routinely rests on quantities the prose never prints — the p-value
+behind "significant", the two subgroup means behind "larger than", the SE behind "precisely
+identified."
+
+So adopting claim pins means the manifest records **everything a claim depends on**, displayed
+or not. That is a real scope expansion and the honest cost of this extension.
+
+Two things make it bearable:
+
+1. **Emit per model, not per number.** The script should register a whole fit in one call
+   rather than hand-writing rows:
+   ```r
+   pin_model(m3, terms = "civilrights")
+   # emits b_civilrights_m3, se_civilrights_m3, p_civilrights_m3, n_m3
+   ```
+   The author writes one line and gets the operands a claim will need. Nobody maintains
+   dozens of rows by hand.
+2. **A naming convention does the rest.** `b_ / se_ / p_ / n_` + term + model reads
+   unambiguously in a predicate and sorts usefully in the CSV.
+
+### And it buys something back
+
+Once p-values and SEs are handles, the `operands` column answers a question the paper cannot
+currently answer at all: **"which sentences depend on this model?"** Re-run a specification,
+and the checker lists every claim at risk — by prose, not by handle. That is the query that
+makes the whole design worth its cost, and it only exists because the operands are registered.
 
 ## ★ Scope: pin the blast radius, not the number
 
@@ -90,10 +145,10 @@ the claim goes unchecked:
 
 ```latex
 % BAD: "robust to controls" is wrapped but never tested
-\pin{precisely identified and robust to controls (p < 0.01)}{= p < 0.01}
+\pin{precisely identified and robust to controls (p < 0.01)}{= p_main_m1 < 0.01}
 
 % GOOD: the predicate covers everything the span asserts
-\pin{precisely identified and robust to controls (p < 0.01)}{= p < 0.01 & p_ctrl < 0.05}
+\pin{precisely identified and robust to controls (p < 0.01)}{= p_main_m1 < 0.01 & p_main_m4 < 0.05}
 ```
 
 So the rule has two halves: **widen the scope to the blast radius, then widen the predicate to
