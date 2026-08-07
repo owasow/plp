@@ -101,27 +101,36 @@ author re-runs, updates what they notice, and the referee cannot tell what was m
 registered operands, the same request returns a list of every sentence at risk, *by prose*.
 That converts an unbounded revision into a bounded one, which is a service to both sides.
 
-## The cross-document case, which is the largest single win
+## The main-text / SI case — restated after a correction
 
-**42% of the corpus's flags have their prose in one document and their referent in the other.**
-That is bigger than main-text-only (40%) and more than double SI-only (18%).
+**42% of the corpus's flags have their prose in the main text and their referent in the SI, or
+the reverse** — against 40% main-only and 18% SI-only.
 
-It is also precisely where authoring tooling fails, for stacked reasons:
+> **★ Corrected 2026-08-07.** An earlier version of this section claimed the split defeats
+> `\ref`, and that authors therefore hand-type every main→SI pointer. Omar: *"not likely that
+> Latex can't reach — I'm guessing split btwn main and Appendix is done after compiling single
+> doc in most cases."* Right, and the claim assumed separately compiled documents, which was
+> never established. Two further honesty points: the 42% is a share of **flags**, not a rate —
+> the rubric does not record whether a checkable number sits in the main text or the SI, so no
+> denominator exists and "concentrated" is unsupported. High exposure alone would produce it.
 
-- `\ref` resolves **within a compilation**. Across two documents you need the `xr` package,
-  which almost nobody uses — so every main→SI pointer degrades to a hand-typed literal, the
-  identical failure mode as a hand-typed number.
-- The two documents are **compiled at different times**, often from different working states.
-  The SI is updated last, or not at all.
-- **No reader can hold both open** in a way that makes the check natural. A caption saying
-  "see Table A9" strands the reader in a different PDF.
-- The split is **imposed by submission policy**, not chosen by authors. It is a
-  journal-created error class.
+What survives is narrower and does not depend on compilation topology:
 
-A manifest is the one mechanism that spans this boundary, because **handles are globally
-unique and do not care which PDF the prose landed in**. One `pin_provenance.csv` for the whole
-submission, read by both compilations, makes an SI number and a main-text number the same
-kind of object.
+- **`\ref` binds a pointer to a label, not to content.** It renders whatever label was typed,
+  cleanly and without warning. Aim it at the wrong label and you get a confident pointer to the
+  wrong table — which is what most of the audit's cross-reference errors look like. A footnote
+  citing Table A12 for results in A13 is fully consistent with a correct `\ref`.
+- **A handle binds to a value or a claim.** "Table A12 shows no significant employment effect"
+  can be bound to the employment estimate, so aiming the sentence at the wrong table becomes
+  detectable — the predicate fails against the number the prose actually asserts.
+- **The reader's problem is untouched by either.** Whatever the author's build, the referee has
+  two PDFs. A caption saying "see Table A9" strands them in the other file, and no
+  cross-reference machinery follows.
+
+So one `pin_provenance.csv` per submission is still the right rule — an SI number and a
+main-text number become the same kind of object, and an SI claim can reference main-text
+operands without a cross-file join. But the argument is **binding to content rather than to
+labels**, not a deficiency in LaTeX.
 
 This also supplies the missing mechanism for an earlier finding: papers audited *with* their
 SI yield **2.1× more substantive flags** than the same papers audited main-text-only (paired
@@ -133,10 +142,12 @@ there is more text, but because you can finally see both sides of a join nothing
 
 Ordered by cost. The first costs nothing and is not ours to ask twice.
 
-1. **Compile manuscript + appendix as one document for the review copy**, even if split for
-   publication. Every cross-reference resolves, referees can click through, and the author's
-   existing `\ref` machinery starts covering the 42% it currently cannot reach. Several
-   journals already do this; it requires no new policy infrastructure.
+1. **Distribute manuscript + appendix as one navigable PDF for the review copy**, even if split
+   for publication. This is a *reader-side* ask, not a fix to the author's build — most authors
+   already compile the two together and split afterward, so their `\ref` pointers are fine. The
+   referee is the one holding two files, where "see Table A9" is a dead end and every internal
+   link stops at the document edge. One PDF makes those links live. Several journals already do
+   this; it requires no new policy infrastructure.
 2. **Ship `pin_provenance.csv` in the replication package.** It is a few kilobytes of CSV, it
    is a byproduct of the cold build already required, and it is the only file in the package
    that speaks about the *prose*.

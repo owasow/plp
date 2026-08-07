@@ -233,24 +233,42 @@ The last claim line matters: because claims have **no lexical marker**, coverage
 enforced the way it can for numerals. What a linter *can* do is propose candidates and record
 which the author declined — turning an unenforceable norm into a disclosed one.
 
-## ★ Handles cross the main↔SI boundary; `\ref` does not
+## ★ Handles bind to values; `\ref` binds to labels
 
-Added 2026-08-07, from the Study A distribution.
+Added 2026-08-07 from the Study A distribution. **Revised the same day** — the first version of
+this section claimed the main/SI split defeats `\ref`. Omar: *"not likely that Latex can't
+reach. I'm guessing split btwn main and Appendix is done after compiling single doc in most
+cases."* Correct, and the original claim assumed a compilation topology never established.
 
-**42% of the corpus's 770 flags have their prose in one document and their referent in the
-other** — larger than main-text-only (40%) and more than double SI-only (18%). That boundary
-is the single biggest structural error surface in the sample, and it is exactly where LaTeX's
-own machinery stops working:
+**42% of the corpus's 770 flags have their prose in the main text and their referent in the SI,
+or the reverse** — against 40% main-only and 18% SI-only. Two honest qualifications before any
+use of that number:
 
-- `\ref` resolves **within one compilation**. Across two documents it needs the `xr` package,
-  which is rare — so every main→SI pointer becomes a hand-typed literal. Same failure mode as
-  a hand-typed number, applied to a pointer.
-- The two documents are compiled **at different times, from different working states**. The SI
-  is updated last or not at all.
-- The split is imposed by **submission policy**, not chosen by the author.
+1. **It has no denominator.** The rubric records how many numbers an article exposes to
+   checking, not whether they sit in the main text or the SI. So this is a share of *flags*,
+   not a *rate*, and high exposure alone would produce it — main-text prose cites appendix
+   tables constantly. Splitting the coverage counts by document is a rubric-v2 item.
+2. **`\ref` is not the problem.** If main text and appendix are compiled together and the PDF
+   split afterward — likely the common workflow — every `\ref` resolves correctly and the
+   split is a page extraction.
 
-Handles have no such limit: they are globally unique keys in one CSV, and nothing about a
-handle knows or cares which PDF the prose landed in.
+What survives, and is the actual argument for handles:
+
+> **`\ref` guarantees the number is right, not that the referent is right.** It binds a pointer
+> to a *label* and faithfully renders whatever label was typed. A `\ref` aimed at the wrong
+> label compiles cleanly, warns about nothing, and prints a confident pointer to the wrong
+> table.
+
+The audit's cross-reference errors are predominantly that second kind — semantic, not
+numbering. A footnote citing Table A12 for results living in A13 is fully consistent with a
+correct `\ref` to a wrong label, and no compilation topology would have caught it.
+
+**A handle binds to a value or a claim, not to a label.** "Table A12 shows no significant
+employment effect" can be bound to the employment estimate itself, so aiming the sentence at
+the wrong table becomes detectable — the predicate fails against the number the prose actually
+asserts. That is a capability `\ref` does not have and structurally cannot acquire. Handles
+also happen to be indifferent to which PDF the prose landed in, but that is a convenience, not
+the argument.
 
 **Rule: one `pin_provenance.csv` per submission, not per document.** Main text and SI read the
 same manifest. Consequences worth stating:
@@ -267,9 +285,10 @@ same manifest. Consequences worth stating:
    of assumed. Appendix material is measurably more error-dense — the paired design found flags
    per checkable number rising 38% once the SI is in scope (`si_paired_design.md`).
 
-The `xr` package remains worth using for genuine `\ref` pointers; the manifest does not replace
-cross-referencing. It covers the *values and claims*, which is the part `xr` was never going to
-reach.
+The manifest does not replace cross-referencing and is not a substitute for `\ref` — keep using
+it, and `xr` in the rarer case where the appendix really is a separate compilation. `\ref` owns
+*pointers*; the manifest owns *values and claims*. The two failure modes are different, and only
+the second is ours.
 
 > **Reader-side consequences** of this and of the composition report — what a shipped manifest
 > gives a referee, editor, or replicator, and what to ask journals for — are argued separately
