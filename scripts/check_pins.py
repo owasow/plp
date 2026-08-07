@@ -207,7 +207,8 @@ _STRIP = [
                 r"\s*(\[[^\]]*\])?(\{[^{}]*\})*"), " "),
     (re.compile(r"```.*?```", re.S), " "),                  # fenced code
     (re.compile(r"`[^`]*`"), " "),
-    (re.compile(r"<<.*?>>=.*?@", re.S), " "),               # Rnw chunks
+    (re.compile(r"^<<[^\n]*>>=.*?^@", re.S | re.M), " "),   # Rnw chunks (ANCHORED to line-start:
+    #   an unanchored <<.*?>>=.*?@ over-matches stray << / @ in prose and blanks huge spans)
 ]
 _NOT_A_RESULT = re.compile(
     r"^(19|20)\d\d$"        # years
