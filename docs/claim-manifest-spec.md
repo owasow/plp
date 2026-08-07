@@ -57,6 +57,50 @@ Numeric result → compare. Boolean result → must be `TRUE`.
 sentence destroys the prose it is meant to protect — which is exactly why slot 2 accepts a
 handle.
 
+## ★ Scope: pin the blast radius, not the number
+
+Omar, 2026-08-06: *"because `\pin{}{}` has two non-executed options, there's little risk of
+being overly inclusive… `\pin{the result is precisely identified (p < 0.01)}{= p < 0.01}`"*
+
+**Both slots are inert.** `plp.sty` renders slot 1 verbatim and discards slot 2 — nothing is
+evaluated at compile time, on Overleaf, or at a typesetter. So wrapping *more* prose costs
+nothing at build time, and the usual agonising over "does this deserve a pin?" simply does not
+arise. Be inclusive.
+
+**And inclusiveness is not merely harmless — it is better.** Consider the two scopes when `p`
+later drifts to 0.03:
+
+| scope | what the interrupt shows you | what you'd do |
+|---|---|---|
+| minimal — `the result is precisely identified (\pin{p < 0.01}{= p < 0.01})` | the parenthetical | update the number, **leave "precisely identified" standing** |
+| **blast radius** — `\pin{the result is precisely identified (p < 0.01)}{= p < 0.01}` | the whole clause | rewrite the clause, which is what actually broke |
+
+The tripwire's job is to hand a human the text that needs judgment. **Pin the span that would
+have to be rewritten, not the smallest span containing the number.** That span is usually a
+clause, sometimes a sentence.
+
+Note this is something `\Sexpr` structurally cannot do: it is a value substitution, so it must
+be minimal. Inertness is what lets a pin wrap prose — another case where the impure construct
+is the more capable one.
+
+### The one real caution: scope and predicate must match
+
+Wrapping wide with a narrow predicate creates **false assurance** — the pin passes while half
+the claim goes unchecked:
+
+```latex
+% BAD: "robust to controls" is wrapped but never tested
+\pin{precisely identified and robust to controls (p < 0.01)}{= p < 0.01}
+
+% GOOD: the predicate covers everything the span asserts
+\pin{precisely identified and robust to controls (p < 0.01)}{= p < 0.01 & p_ctrl < 0.05}
+```
+
+So the rule has two halves: **widen the scope to the blast radius, then widen the predicate to
+match it.** If a clause asserts two things, conjoin two conditions — or split it into two pins.
+A checker can flag the asymmetry crudely but usefully: a multi-clause span with a
+single-operand predicate is worth a warning.
+
 ## Schema
 
 | column | required | what it is | example |
