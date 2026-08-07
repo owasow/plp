@@ -1,42 +1,78 @@
-# Claim manifest spec (v0, draft) — the second manifest
+# Claim manifest spec (v0.2, draft) — one macro, one manifest
 
-`pin_provenance.csv` records **numbers**: what a value is and where it came from.
-`claim_provenance.csv` records **claims**: what a sentence asserts, and whether it holds.
+> **★ REVISED (Omar, 2026-08-06):** *"my (weak) instinct is everything should work with
+> `\pin{claim}{some mathematical check?}`"* — **the instinct is right, and the three
+> objections I raised for a separate `\claim` macro do not survive.** Revision recorded below;
+> the rest of this document describes the unified design.
+>
+> **1. "The check differs in kind."** It does not. In both cases the check is *evaluate slot 2
+> and verify it supports slot 1.* The clean dispatch is on **the return type of the
+> predicate**, not on slot 1: a **numeric** result is compared to the literal; a **boolean**
+> result must be `TRUE`. That is unambiguous even for awkward cases like
+> `\pin{two-thirds}{= a/b > 0.6}`, where slot 1's type is unclear but slot 2's is not.
+>
+> **2. "Failure means something different."** Wrong, and symmetric on inspection: a *failing*
+> value-pin and a *failing* claim-pin are **both errors in the paper**; an *absent* pin and an
+> *absent* claim are **both undeclared**. The distinction I drew was between failing and
+> absent, not between values and claims.
+>
+> **3. "Reporting differs."** A reporting concern, not a syntax one — the composition report
+> can key on the predicate's return type.
+>
+> Against those, the unification arguments hold: one thing to learn, one thing to grep, and
+> the **edit path** stays a single field as prose evolves from a hardcode to a value to a
+> claim. That is the same argument that reinstated `~`, applied consistently.
 
-Two manifests because the two things differ in kind. A number has a *value*; a claim has a
-*truth value*, and a truth value can flip while every number in the paper stays defensible.
+## One manifest, one macro
+
+`pin_provenance.csv` records every bound assertion — numeric or verbal. A claim row is just a
+row whose predicate returns a boolean and whose `value` is `TRUE`/`FALSE` rather than a
+number. Columns that only claims use (`threshold`, `operands`) are simply empty for numeric
+rows, which the spec already does for `type` and `value_raw`.
+
+Two files were the earlier draft; one file follows the macro. **Keep the namespace single** so
+a claim's operands can reference numeric handles without a cross-file join.
 
 ## Document form
 
 ```latex
-% inline, for a simple condition
-The effect is \claim{not statistically significant}{= p_civil >= 0.05}.
+% numeric, manifest-backed        -> compare literal to `value`
+The coefficient is \pin{-0.033}{acme_fear}.
 
-% manifest-backed, for anything worth naming
+% numeric, inline derivation      -> evaluate, compare to literal
+The gap is \pin{0.237}{= strong_tie/weak_tie - 1}.
+
+% verbal, inline predicate        -> evaluate, require TRUE
+The effect is \pin{not statistically significant}{= p_civil >= 0.05}.
+
+% verbal, manifest-backed         -> look up, require holds = TRUE
 In Sandwich and Guildford, the working class gives
-\claim{more split votes}{claim_17} than the middle class.
+\pin{more split votes}{claim_17} than the middle class.
 ```
 
-Exactly mirrors `\pin{value}{handle}`: slot 2 is either an inline `=` predicate or a handle
-into the manifest. **The manifest-backed form is the one to prefer for real claims**, because
-a compound predicate inlined into a sentence destroys the prose it is meant to protect.
+**One macro, four uses, one rule:** *slot 2 must evaluate to something that supports slot 1.*
+Numeric result → compare. Boolean result → must be `TRUE`.
+
+**Prefer the manifest-backed form for real claims.** A compound predicate inlined into a
+sentence destroys the prose it is meant to protect — which is exactly why slot 2 accepts a
+handle.
 
 ## Schema
 
 | column | required | what it is | example |
 |---|---|---|---|
-| `handle` | yes | unique key; the join target for `\claim{}{handle}` | `claim_17` |
-| `claim` | yes | short human description of what is asserted | `WC split-voting exceeds MC in Sandwich` |
-| `predicate` | yes | the boolean expression, over handles in `pin_provenance.csv` | `split_wc_sand > split_mc_sand` |
-| `operands` | yes | comma-separated `pin_provenance` handles the predicate reads | `split_wc_sand,split_mc_sand` |
-| `holds` | yes | evaluated result at generation: `TRUE` / `FALSE` / `NA` | `TRUE` |
+| `handle` | yes | unique key; the join target for `\pin{}{handle}` | `claim_17` |
+| `value` | yes | for claims, `TRUE`/`FALSE`; for numbers, the display string | `TRUE` |
+| `note` | yes | short human description of what is asserted | `WC split-voting exceeds MC in Sandwich` |
+| `predicate` | claims | the boolean expression, over handles in this file | `split_wc_sand > split_mc_sand` |
+| `operands` | claims | comma-separated handles the predicate reads | `split_wc_sand,split_mc_sand` |
 | `threshold` | optional | the α, cutoff or tolerance the claim depends on, **stated** | `0.05` |
 | `script` | yes | file that evaluated it | `code/04_claims.R` |
 | `script_version` | yes | git short SHA at generation | `a1b2c3d` |
 | `source` | yes | dataset it derives from | `data/analysis.rds` |
 | `generated` | yes | ISO-8601 timestamp | `2026-08-06T14:02:00-0700` |
 
-### Why `holds` is written down
+### Why the evaluated result is written down
 
 A manifest that only stored the predicate would need the data to say anything. Storing the
 **evaluated result** means the row is a durable record of what was checked and what the answer
@@ -60,8 +96,11 @@ design exists to serve.
 
 | construct | mode | on a change |
 |---|---|---|
-| `\Sexpr{v["h"]}`, `\pin{val}{h}` | **update** | regenerate; no human needed |
-| `\claim{text}{h}` | **interrupt** | if `holds` flips to `FALSE`, **fail the build** and quote the sentence |
+| slot 2 returns a **number** | **update** | regenerate; no human needed |
+| slot 2 returns a **boolean** | **interrupt** | if it flips to `FALSE`, **fail the build** and quote the sentence |
+
+The mode is a consequence of the predicate's type, so the author picks it by writing the
+check, not by remembering a second macro name.
 
 The build failure should print the prose, not just the handle:
 
@@ -94,7 +133,8 @@ which the author declined — turning an unenforceable norm into a disclosed one
 
 ## Status and limits
 
-- **Draft.** Not implemented; no macro in `plp.sty` yet, no reference checker.
+- **Draft.** Not implemented; no checker yet. `plp.sty` needs **no change** — `\pin` already
+  renders slot 1 and ignores slot 2, so a verbal pin compiles today.
 - Not every claim reduces to a predicate. "Substantively large" should not have a handle.
 - The predicate can itself be inverted — the Battaglini failure one level up. Mitigation is
   the same: it sits beside the claim and is reviewable.
