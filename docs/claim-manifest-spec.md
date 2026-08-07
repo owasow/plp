@@ -94,14 +94,17 @@ or not. That is a real scope expansion and the honest cost of this extension.
 
 Two things make it bearable:
 
-1. **Emit per model, not per number.** The script should register a whole fit in one call
-   rather than hand-writing rows:
+1. **Emit per model, not per number.** Register a whole fit in one call —
+   `scripts/pin_model.R`, shipped in this kit:
    ```r
-   pin_model(m3, terms = "civilrights")
+   m3 <- lm(support ~ civilrights + controls, data = d)
+   pin_model(m3, model = "m3", terms = "civilrights",
+             source = "data/analysis.rds", script = "code/02_models.R")
    # emits b_civilrights_m3, se_civilrights_m3, p_civilrights_m3, n_m3
    ```
-   The author writes one line and gets the operands a claim will need. Nobody maintains
-   dozens of rows by hand.
+   One line, four handles, each with its own script / version / source. Nobody maintains
+   dozens of rows by hand. `N` is emitted unconditionally because nearly every claim about a
+   model needs it and the prose almost never prints it.
 2. **A naming convention does the rest.** `b_ / se_ / p_ / n_` + term + model reads
    unambiguously in a predicate and sorts usefully in the CSV.
 
