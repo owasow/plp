@@ -11,6 +11,10 @@ required reading to implement): `manifest_backed_sexpr.md` and `docs/cite-your-n
 > --- whose bare names are handles from this file, so a checker can evaluate it and compare
 > against the literal. Full ladder and rules: **`docs/pin-handle-syntax.md`**.
 
+> **Companion file.** Verbal claims — "significant", "larger than", "increases" — are recorded
+> separately in `claim_provenance.csv`, whose rows hold a predicate over handles in *this*
+> file plus the evaluated result. See **`docs/claim-manifest-spec.md`** (draft).
+
 ## Format decision
 
 - **One canonical file: `pin_provenance.csv`** --- plain UTF-8 CSV, header row, one row per reported number,
