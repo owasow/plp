@@ -233,6 +233,48 @@ The last claim line matters: because claims have **no lexical marker**, coverage
 enforced the way it can for numerals. What a linter *can* do is propose candidates and record
 which the author declined — turning an unenforceable norm into a disclosed one.
 
+## ★ Handles cross the main↔SI boundary; `\ref` does not
+
+Added 2026-08-07, from the Study A distribution.
+
+**42% of the corpus's 770 flags have their prose in one document and their referent in the
+other** — larger than main-text-only (40%) and more than double SI-only (18%). That boundary
+is the single biggest structural error surface in the sample, and it is exactly where LaTeX's
+own machinery stops working:
+
+- `\ref` resolves **within one compilation**. Across two documents it needs the `xr` package,
+  which is rare — so every main→SI pointer becomes a hand-typed literal. Same failure mode as
+  a hand-typed number, applied to a pointer.
+- The two documents are compiled **at different times, from different working states**. The SI
+  is updated last or not at all.
+- The split is imposed by **submission policy**, not chosen by the author.
+
+Handles have no such limit: they are globally unique keys in one CSV, and nothing about a
+handle knows or cares which PDF the prose landed in.
+
+**Rule: one `pin_provenance.csv` per submission, not per document.** Main text and SI read the
+same manifest. Consequences worth stating:
+
+1. A number appearing in both documents is **one handle**, so main-text/SI disagreement on a
+   shared quantity becomes structurally impossible rather than merely unlikely. In Study A that
+   class was common — an N given as 175 in the main text and 173 throughout the SI; a
+   classification rate given as 86% on one SI page and 84% on the next, where the 84% was the
+   parameter driving three tables.
+2. A claim in the SI may reference operands registered by a main-text model, and vice versa,
+   **without a cross-file join**. This is the same single-namespace argument that merged the
+   claim and value manifests, applied one level out.
+3. A checker can report **per document and in total**, which makes SI coverage visible instead
+   of assumed. Appendix material is measurably more error-dense — the paired design found flags
+   per checkable number rising 38% once the SI is in scope (`si_paired_design.md`).
+
+The `xr` package remains worth using for genuine `\ref` pointers; the manifest does not replace
+cross-referencing. It covers the *values and claims*, which is the part `xr` was never going to
+reach.
+
+> **Reader-side consequences** of this and of the composition report — what a shipped manifest
+> gives a referee, editor, or replicator, and what to ask journals for — are argued separately
+> in **`manifest-as-review-interface.md`**. That document needs no format change from this one.
+
 ## Status and limits
 
 - **Draft.** Not implemented; no checker yet. `plp.sty` needs **no change** — `\pin` already

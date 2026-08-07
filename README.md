@@ -45,7 +45,15 @@ Start from [`examples/minimal/`](examples/minimal/): `Rscript analysis.R` then k
   - `03-usage.Rnw` — the five ways to report a number in prose.
 - `examples/minimal/` — the smallest end-to-end loop, in R Markdown (runnable; renders to PDF).
 - `docs/recipes/` — how-to answers to PLP questions that recur across projects (see below).
-- `docs/provenance-file-spec.md` — the manifest schema.
+- `docs/provenance-file-spec.md` — the manifest schema (v0, beta). Start here.
+- `docs/pin-handle-syntax.md` — the handle slot: manifest key, inline derivation (`=`), the full ladder.
+- `docs/claim-manifest-spec.md` — verbal claims in the same manifest and the same `\pin` macro,
+  dispatching on the predicate's return type (draft; no checker yet).
+- `docs/manifest-as-review-interface.md` — the reader's side: what a shipped manifest gives a
+  referee, editor, or replicator, and what to ask journals for (draft).
+- `docs/pre-submission-checklist.md` — ten checks, ordered by measured yield, for a manuscript
+  going out without a manifest. The long form lives in
+  `Research_Overview/Resources/cite_your_numbers_presubmission_checklist.md`.
 - `prompts/` — read-only AI prompts (pre-adoption audit; retrofit). *(coming)*
 
 ## The manifest (`pin_provenance.csv`)
