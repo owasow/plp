@@ -170,7 +170,7 @@ NUMERIC = re.compile(r"^-?\d*\.?\d+$")
 
 def parse_literal(s):
     """Strip presentation and return a float, or None if the slot is not a number."""
-    t = re.sub(r"\\[a-zA-Z]+|[\s,$%]|\\,|~", "", s).strip()
+    t = re.sub(r"\\[a-zA-Z]+|[\s,${}%]|\\,|~", "", s).strip()   # strip LaTeX braces too: 1{,}346 -> 1346
     t = t.replace("\u2212", "-").replace("\u2013", "-")
     return float(t) if NUMERIC.match(t) else None
 
@@ -319,6 +319,16 @@ def main():
          ("pinned_ok", "derived_ok", "predicate_ok", "hardcode")}
     total = len(recs) + live + undecl
 
+    # value-based conflicting-literal: one handle pinned with two genuinely different values.
+    # Cosmetic formatting (1,346 vs 1{,}346) normalizes away via parse_literal, so only a real
+    # disagreement flags -- a checker for numbers must compare numbers, not strings.
+    by_handle = {}
+    for r in recs:
+        if r["kind"] in ("pinned_ok", "derived_ok", "MISMATCH"):
+            lit = parse_literal(r["value"])
+            by_handle.setdefault(r["handle"], set()).add(lit if lit is not None else r["value"])
+    conflicts = {h: v for h, v in by_handle.items() if len(v) > 1}
+
     print(f"{total} reported numbers"
           f"    [{len(recs) + live} exact, {undecl} estimated]")
     print(f"  {live:4d}  live (\\Sexpr)")
@@ -345,8 +355,12 @@ def main():
         for r in bad:
             print(f"  {r['file']}:{r['line']}  \\pin{{{r['value']}}}{{{r['handle']}}}"
                   f"\n      {r['detail']}")
+    if conflicts:
+        print(f"\nCONFLICTING-LITERAL ({len(conflicts)}):  one handle, two different values")
+        for h, vals in conflicts.items():
+            print(f"  {h}: {sorted(str(v) for v in vals)}")
 
-    if bad:
+    if bad or conflicts:
         sys.exit(1)
     if a.strict and unres:
         sys.exit(1)
