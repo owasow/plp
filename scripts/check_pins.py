@@ -123,7 +123,14 @@ def _ev(node, env):
 
 
 def safe_eval(expr, env):
-    return _ev(ast.parse(expr.strip(), mode="eval"), env)
+    # Collapse ALL internal whitespace before parsing. A derivation slot is often wrapped
+    # across lines for readability, and Python's implicit line-joining only applies inside
+    # brackets -- so `= hi_riot\n  - lo_riot` raised "unexpected indent" while the identical
+    # bracketed form evaluated fine. Since the grammar admits no string literals (a
+    # non-numeric constant is rejected in _ev), whitespace is never semantic here and
+    # flattening is safe. Failing to flatten made the pin fail OPEN: it landed in
+    # `unparseable`, which does not fail a build without --strict.
+    return _ev(ast.parse(" ".join(expr.split()), mode="eval"), env)
 
 
 # --- source parsing --------------------------------------------------------
@@ -323,9 +330,19 @@ def main():
     # value-based conflicting-literal: one handle pinned with two genuinely different values.
     # Cosmetic formatting (1,346 vs 1{,}346) normalizes away via parse_literal, so only a real
     # disagreement flags -- a checker for numbers must compare numbers, not strings.
+    #
+    # UNRESOLVED AND UNPARSEABLE PINS PARTICIPATE. Rung 4 -- a handle pinned before it exists
+    # in the manifest -- is an explicitly valid ladder state, and it is the *drafting* state,
+    # so it is the common case rather than an edge case. Two different literals under one
+    # handle contradict each other whether or not the handle resolves; excluding them made the
+    # check blind to exactly the failure it exists for (one rounding decision propagated by
+    # hand to N places, then re-rounded in only some of them).
+    #
+    # Hardcodes stay out on purpose: their second slot is a human *reason*, not an identity
+    # key, and two constants may legitimately share one justification.
     by_handle = {}
     for r in recs:
-        if r["kind"] in ("pinned_ok", "derived_ok", "MISMATCH"):
+        if r["kind"] in ("pinned_ok", "derived_ok", "MISMATCH", "unresolved", "unparseable"):
             lit = parse_literal(r["value"])
             by_handle.setdefault(r["handle"], set()).add(lit if lit is not None else r["value"])
     conflicts = {h: v for h, v in by_handle.items() if len(v) > 1}
