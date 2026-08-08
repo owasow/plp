@@ -3,3 +3,7 @@
 *_files/
 .quarto/
 .DS_Store
+
+# Python bytecode (created by importing scripts/ as a module)
+__pycache__/
+*.pyc
