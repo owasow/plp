@@ -18,6 +18,9 @@ library(knitr)
 ## Chunks that MUST run even when the data is absent: the provenance-load chunk (02)
 ## that defines pin(), plus any of your own macro/setup chunks. Add their labels here.
 .cold_keep <- c("provenance")
+## Converting an existing doc? This gate overrides a chunk's own eval=TRUE, so move EVERY
+## must-run-cold opt-in into the list above -- then knit once with not_on_overleaf forced
+## FALSE to confirm nothing you needed went dark (a missed one skips silently on Overleaf).
 
 ## [["set"]] not the dollar operator: a literal dollar sign in Overleaf-resident code
 ## opens math in Visual mode and swallows the chunk (docs/recipes/coauthor-surface.md).
