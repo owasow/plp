@@ -2,15 +2,34 @@
 %% Place near the top of your .Rnw. Data present (local) -> analysis chunks run; data absent
 %% (Overleaf, arXiv, a coauthor's laptop) -> they SKIP, and the document is carried by committed
 %% \input assets + \pin literals / \Sexpr{pin("...")} values.
+%%
+%% COLD-path subtlety: skipping must beat an explicit eval=TRUE. A global eval default
+%% (opts_chunk eval = FALSE) does NOT -- a chunk's own eval=TRUE wins over the default, so one
+%% stray flag silently runs heavy code on Overleaf. Instead register an opts_hooks on `label`:
+%% it fires for EVERY chunk and rewrites eval AFTER the per-chunk options resolve, so a .cold_keep
+%% whitelist -- not the chunk's own flag -- has the last word. The whitelist MUST name the
+%% provenance-load chunk (02), so pin() is still defined when the data is absent.
 
 <<setup, echo=FALSE, message=FALSE, warning=FALSE>>=
 ## TRUE locally (data present), FALSE where it is not (e.g. Overleaf).
 not_on_overleaf <- file.exists("data/analysis.rds")   # <-- point at your real data file
 library(knitr)
+
+## Chunks that MUST run even when the data is absent: the provenance-load chunk (02)
+## that defines pin(), plus any of your own macro/setup chunks. Add their labels here.
+.cold_keep <- c("provenance")
+
 ## [["set"]] not the dollar operator: a literal dollar sign in Overleaf-resident code
 ## opens math in Visual mode and swallows the chunk (docs/recipes/coauthor-surface.md).
-opts_chunk[["set"]](eval = not_on_overleaf, echo = FALSE, message = FALSE, warning = FALSE)
+opts_chunk[["set"]](echo = FALSE, message = FALSE, warning = FALSE)
+if (!not_on_overleaf) {
+  ## COLD: force eval by the whitelist, overriding even an explicit eval=TRUE on a chunk.
+  opts_hooks[["set"]](label = function(options) {
+    options[["eval"]] <- options[["label"]] %in% .cold_keep
+    options
+  })
+}
 @
 
-%% Heavy analysis chunks below inherit eval = not_on_overleaf and skip when data is absent.
-%% The provenance-load chunk (02) overrides this with eval = TRUE so it runs EVERYWHERE.
+%% Heavy analysis chunks below run WARM and skip COLD, except those named in .cold_keep.
+%% The provenance-load chunk (02) is whitelisted, so pin() is defined on every build.
