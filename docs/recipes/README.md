@@ -25,6 +25,7 @@ When you migrate an insight back:
 | [derived-names-as-join-keys.md](derived-names-as-join-keys.md) | If I name an externalized artifact by its chunk label, am I losing provenance? | promoted (black_education) |
 | [coauthor-surface.md](coauthor-surface.md) | How do I format the canonical `.Rnw` so coauthors in Overleaf Visual mode see prose, not code? | promoted (emotions-paper) |
 | [hardcode-provenance-comment.md](hardcode-provenance-comment.md) | What should travel with a hand-kept `\hardcode` literal so it can be re-derived? | promoted (black_education) |
+| [eval-gating-on-overleaf.md](eval-gating-on-overleaf.md) | How do I make one `.Rnw` build both locally and on Overleaf (data absent) --- and why a whitelist hook, not a global `eval` default? | promoted (black_education) |
 
 *(These three came in together from one project pass — the tables mechanism, the invariant it depends on,
 and the naming scheme that carries its provenance.)*
@@ -59,7 +60,6 @@ duty and the vendoring rule visible to every future session in that project.
 
 ## Candidate recipes (not yet written)
 
-- **Eval-gating on Overleaf** — which chunks to switch off, and how `pin()` carries the rest.
 - **Retrofitting an existing manuscript** — finding the hand-typed numbers to pin.
 - **The round-trip drift check** — the build flags a pinned value that no longer matches its source.
 - **Figures** — largely covered by single-source-of-artifact; a short figure-specific recipe if it earns one.
