@@ -33,6 +33,14 @@ have no data to run on, and their outputs are already committed. **Keep a small 
 Never whitelist an analysis chunk: cold, it would run against absent data and error. The
 whitelist is the setup/asset layer; the gate is for the analysis layer.
 
+**Labels are free here.** The whitelist entries are chunk labels, and these setup/asset
+chunks emit no `\label` and no `figure/<label>` file --- so their labels never reach LaTeX.
+Unlike a *figure or table* chunk, whose label becomes a `\ref` key and an `\includegraphics`
+filename (where an underscore is the classic `Missing $ inserted` trap), a setup chunk's
+label can be named however you like. Hyphenate the labels that become floats; leave the
+internal ones free. (That trap follows the *filename*, so a committed asset --- an embedded
+photo, say --- wants the same underscore-free care even when the chunk label is moot.)
+
 ## Why a whitelist hook, not a global `eval` default
 
 The obvious gate --- `opts_chunk[["set"]](eval = data_present)` --- is **silently
