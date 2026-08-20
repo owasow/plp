@@ -24,6 +24,7 @@ When you migrate an insight back:
 | [single-source-of-artifact.md](single-source-of-artifact.md) | How do I keep a warm/cold dual-mode build from silently drifting? | promoted (black_education) |
 | [derived-names-as-join-keys.md](derived-names-as-join-keys.md) | If I name an externalized artifact by its chunk label, am I losing provenance? | promoted (black_education) |
 | [coauthor-surface.md](coauthor-surface.md) | How do I format the canonical `.Rnw` so coauthors in Overleaf Visual mode see prose, not code? | promoted (emotions-paper) |
+| [hardcode-provenance-comment.md](hardcode-provenance-comment.md) | What should travel with a hand-kept `\hardcode` literal so it can be re-derived? | promoted (black_education) |
 
 *(These three came in together from one project pass — the tables mechanism, the invariant it depends on,
 and the naming scheme that carries its provenance.)*
