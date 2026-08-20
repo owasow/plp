@@ -3,7 +3,7 @@
 
 <<provenance, echo=FALSE, eval=TRUE>>=
 .prov <- utils::read.csv("pin_provenance.csv", colClasses = "character")
-.pv   <- stats::setNames(.prov$value, .prov$handle)
+.pv   <- stats::setNames(.prov[["value"]], .prov[["handle"]])   # [[ not the dollar operator: Visual-mode math trigger
 pin   <- function(h) {                                    # warm accessor; mirrors the \pin{}{} macro
   if (!h %in% names(.pv)) stop("unknown pin handle: ", h) # a typo'd handle FAILS the build
   unname(.pv[h])

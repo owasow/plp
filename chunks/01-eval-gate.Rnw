@@ -7,7 +7,9 @@
 ## TRUE locally (data present), FALSE where it is not (e.g. Overleaf).
 not_on_overleaf <- file.exists("data/analysis.rds")   # <-- point at your real data file
 library(knitr)
-opts_chunk$set(eval = not_on_overleaf, echo = FALSE, message = FALSE, warning = FALSE)
+## [["set"]] not the dollar operator: a literal dollar sign in Overleaf-resident code
+## opens math in Visual mode and swallows the chunk (docs/recipes/coauthor-surface.md).
+opts_chunk[["set"]](eval = not_on_overleaf, echo = FALSE, message = FALSE, warning = FALSE)
 @
 
 %% Heavy analysis chunks below inherit eval = not_on_overleaf and skip when data is absent.

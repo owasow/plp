@@ -23,6 +23,7 @@ When you migrate an insight back:
 | [externalizing-tables.md](externalizing-tables.md) | How do I externalize every table to a committed `.tex`, DRY-ly, for a warm/cold dual-mode build? | promoted (black_education) |
 | [single-source-of-artifact.md](single-source-of-artifact.md) | How do I keep a warm/cold dual-mode build from silently drifting? | promoted (black_education) |
 | [derived-names-as-join-keys.md](derived-names-as-join-keys.md) | If I name an externalized artifact by its chunk label, am I losing provenance? | promoted (black_education) |
+| [coauthor-surface.md](coauthor-surface.md) | How do I format the canonical `.Rnw` so coauthors in Overleaf Visual mode see prose, not code? | promoted (emotions-paper) |
 
 *(These three came in together from one project pass — the tables mechanism, the invariant it depends on,
 and the naming scheme that carries its provenance.)*
