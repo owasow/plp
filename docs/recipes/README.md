@@ -28,6 +28,34 @@ When you migrate an insight back:
 *(These three came in together from one project pass — the tables mechanism, the invariant it depends on,
 and the naming scheme that carries its provenance.)*
 
+## Conventions for adopting projects (drafted 2026-08-20)
+
+Two conventions keep distinct efforts from drifting, and one ritual moves the
+lessons uphill:
+
+- **Vendoring.** Build artifacts (`plp.sty`, setup chunks, `pin_record.R`) are
+  *copied into* each adopting project, never live-referenced from the kit path
+  at build time — a replication package must be self-contained (the kit's own
+  durability argument). Each project's `notes/plp_vendored.md` records the kit
+  commit hash per artifact, so "which kit did this paper use?" is answerable
+  and re-vendoring is a deliberate, diffable act. The kit path is for
+  *guidance* reads only (recipes, prompts).
+- **Capture.** Each adopting project keeps `notes/plp_lessons.md` — the target
+  for any PLP lesson learned there (workaround, failure, refinement), written
+  with enough context to generalize. The enforcement principle is the one at
+  the top of this file: a lesson that lives only in one project's notes will
+  drift out of sync with the others.
+- **The lesson sweep (hub ritual).** Periodically — end of a sprint, or when
+  the hub notices headway elsewhere — a session in the hub project reads
+  `notes/plp_lessons.md` (and PLP-tagged DECISIONS entries) across adopting
+  projects, diffs them against these recipes, and proposes migrations. The hub
+  plays the integrator role: adopting projects keep their autonomy and their
+  idiom; the merge judgment happens in one place, here.
+
+The AI surface installs via `../../prompts/claude_md_block.md` — the block an
+adopting project pastes into its CLAUDE.md, which is what makes the capture
+duty and the vendoring rule visible to every future session in that project.
+
 ## Candidate recipes (not yet written)
 
 - **Eval-gating on Overleaf** — which chunks to switch off, and how `pin()` carries the rest.

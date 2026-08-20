@@ -44,7 +44,10 @@ Start from [`examples/minimal/`](examples/minimal/): `Rscript analysis.R` then k
   - `02-provenance-load.Rnw` — base-R load of `pin_provenance.csv`, defining `pin("handle")`.
   - `03-usage.Rnw` — the five ways to report a number in prose.
 - `examples/minimal/` — the smallest end-to-end loop, in R Markdown (runnable; renders to PDF).
-- `docs/recipes/` — how-to answers to PLP questions that recur across projects (see below).
+- `docs/recipes/` — how-to answers to PLP questions that recur across projects (see below);
+  includes the conventions for adopting projects (vendoring, lesson capture, the hub sweep).
+- `prompts/` — paste-ready AI session prompts: the CLAUDE.md install block (the `library(plp)`
+  move) and delegable, gate-checked tasks like the minimal-visual-chunks refactor.
 - `docs/provenance-file-spec.md` — the manifest schema (v0, beta). Start here.
 - `docs/pin-handle-syntax.md` — the handle slot: manifest key, inline derivation (`=`), the full ladder.
 - `docs/claim-manifest-spec.md` — verbal claims in the same manifest and the same `\pin` macro,
