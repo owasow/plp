@@ -47,12 +47,27 @@ lessons uphill:
   with enough context to generalize. The enforcement principle is the one at
   the top of this file: a lesson that lives only in one project's notes will
   drift out of sync with the others.
+  *Legacy note (2026-08-28):* projects adopted before 2026-08-20 also carry a
+  `notes/plp_contributions.md` from the earlier convention. That file is now the
+  **ledger of already-migrated lessons** — keep it for its provenance, write no
+  new captures into it.
 - **The lesson sweep (hub ritual).** Periodically — end of a sprint, or when
   the hub notices headway elsewhere — a session in the hub project reads
   `notes/plp_lessons.md` (and PLP-tagged DECISIONS entries) across adopting
   projects, diffs them against these recipes, and proposes migrations. The hub
   plays the integrator role: adopting projects keep their autonomy and their
-  idiom; the merge judgment happens in one place, here.
+  idiom; the merge judgment happens in one place, here. The sweep enumerates
+  projects with
+
+  ```sh
+  find ~/Dropbox -name plp_lessons.md -o -name plp_contributions.md
+  ```
+
+  — **both** names, so legacy outboxes and any project installed before the
+  rename stay visible. A project can also deploy PLP before it is installed
+  under these conventions (`performing_race` did, 2026-08-28), in which case its
+  lessons sit in an ordinary project note and the glob misses them; when the
+  sweep learns of such a project, install it first, then sweep.
 
 The AI surface installs via `../../prompts/claude_md_block.md` — the block an
 adopting project pastes into its CLAUDE.md, which is what makes the capture
