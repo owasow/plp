@@ -4,9 +4,21 @@ subtitle: "Extending reproducibility to prose"
 toc: false
 ---
 
-You rerun your analysis late in a project. A coefficient moves from 0.55 to 0.60. The table updates automatically from your code. The sentence in the introduction was typed by hand, though, and still says "0.55." Nothing warns you it is now wrong. Unless you remember to go looking, the published paper will report a number its own table contradicts.
+You rerun your analysis late in a project. A coefficient moves from 0.55 to 0.60. The table updates automatically from your code. The sentence in the introduction was typed by hand, though, and still says "0.55." Nothing warns you it is now wrong. Unless you remember to go looking, the published paper will report a number that its own table contradicts.
 
 This happens routinely. Tables and figures are tied to the code that made them. The numbers in the sentences, however, are often written by hand, disconnected from their origin except by memory alone. When an analysis moves, these hand-written numbers risk being left behind. The remedy is scholarship's oldest device: **cite your numbers.**
+
+## Which of these is you?
+
+- **"My coauthors write on Overleaf, which won't run my R, and some of them don't code at all."** `\pin` is plain LaTeX, so the manuscript compiles anywhere and a coauthor can edit around every number. See [how to make the document build on Overleaf](docs/recipes/eval-gating-on-overleaf.md) and [what a non-coding coauthor sees and edits](docs/recipes/coauthor-surface.md).
+- **"I changed a specification last week and need every affected number updated."** The build checks every pin against the manifest and hands you a diff of what moved. See [the provenance file](docs/provenance-file-spec.md).
+- **"I'm submitting next week and want to know every number is right."** Proofreading becomes a list of forty rows, not forty pages. Start with the [pre-submission checklist](docs/pre-submission-checklist.md).
+- **"My model runs for hours, or the data can't leave the enclave, and the paper still has to build."** Record the result once, pin it, and keep writing. See [the kit](README.md) for the eval gate and the recording script.
+- **"Someone just emailed asking where a number came from."** A manifest answers in one line, and it survives when the deposited code is pruned. See [what a reviewer or replicator can do with a manifest](docs/manifest-as-review-interface.md).
+- **"A coauthor swears the effect used to be 0.55. Which version was that?"** A manifest under version control is a history of every reported value, by commit. See [level three](#three-levels-adoptable-separately).
+- **"I want to use AI to draft and check, with something deterministic underneath."** A model may propose a number and its key; a script decides whether they match. See [the prompts](prompts/README.md).
+- **"I want the replication package to fall out of the build."** The manifest is the crosswalk from each reported number to its script. See [what a reviewer or replicator can do with a manifest](docs/manifest-as-review-interface.md).
+- **"I never want to be the author of the wrong number."** That is the job the other eight do on the side.
 
 ## The citation, in three steps
 
@@ -36,7 +48,7 @@ One line defines the macro. It is inert LaTeX, so the manuscript compiles on a c
 
 ## Why "pragmatic"
 
-If you have written an R Markdown, Quarto, or Jupyter document, you have used **literate programming**: prose and code in one file, with the numbers computed in place rather than typed. Knuth named the idea in 1984, and it solves drift in principle, because a generated number cannot go stale. In practice almost no one runs it pure: heavy models get cached, numbers get pasted, live values get frozen so a coauthor's build compiles. The honest choice was never purity versus impurity. It is between *disciplined* and *undisciplined* impurity: a shortcut that is marked, checkable, and reversible, against one taken in silence. That is **pragmatic literate programming**: impure but auditable.
+If you have written an R Markdown, Quarto, or Jupyter document, you have used **literate programming**: prose and code in one file, with the numbers computed in place rather than typed. Knuth named the idea in 1984, and in its pure form it solves drift outright: every number is recomputed from the raw data on every build, so nothing can go stale. In practice almost no one runs it pure. Heavy models get cached, numbers get pasted, live values get frozen so a coauthor's build compiles. Each of those is a stored result standing in for a live computation, and each can be done two ways. A cached model with no record of when it was made will silently feed last month's estimates into this month's paper; the same cache behind a labeled switch, stamped with the script and date that produced it, and rebuilt from scratch on demand, cannot. A `0.55` typed into a sentence is bound to nothing; the same `0.55` written as `\pin{0.55}{education_effect}` is checked against its source on every build. The honest choice was never purity versus impurity. It is between *disciplined* and *undisciplined* impurity: a shortcut that is marked, checkable, and reversible, against one taken in silence. That is **pragmatic literate programming**: impure but auditable.
 
 ::: {.callout-note appearance="simple"}
 This site is a draft companion to the paper *Cite Your Numbers* (Wasow, in preparation). The source for every page is the [`owasow/plp`](https://github.com/owasow/plp) repository.
