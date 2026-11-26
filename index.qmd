@@ -8,7 +8,7 @@ You rerun your analysis late in a project. A coefficient moves from 0.55 to 0.60
 
 This happens routinely. Tables and figures are tied to the code that made them. The numbers in the sentences, however, are often written by hand, disconnected from their origin except by memory alone. When an analysis moves, these hand-written numbers risk being left behind. The remedy is scholarship's oldest device: **cite your numbers.**
 
-## Which of these is you?
+## What is this good for?
 
 - **"My coauthors write on Overleaf, which won't run my R, and some of them don't code at all."** `\pin` is plain LaTeX, so the manuscript compiles anywhere and a coauthor can edit around every number. See [how to make the document build on Overleaf](docs/recipes/eval-gating-on-overleaf.md) and [what a non-coding coauthor sees and edits](docs/recipes/coauthor-surface.md).
 - **"I changed a specification last week and need every affected number updated."** The build checks every pin against the manifest and hands you a diff of what moved. See [the provenance file](docs/provenance-file-spec.md).
