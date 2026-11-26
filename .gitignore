@@ -7,3 +7,8 @@
 # Python bytecode (created by importing scripts/ as a module)
 __pycache__/
 *.pyc
+
+# Quarto website build (citeyournumbers.org)
+_site/
+
+/.quarto/

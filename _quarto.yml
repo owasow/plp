@@ -1,0 +1,56 @@
+# Website build for citeyournumbers.org. The site IS the kit: every page below is a
+# file that already lives in this repo. Render with `quarto render`; deploy with
+# `rsync -avz --delete _site/ owasow@owasow.pairserver.com:/usr/www/users/owasow/citeyournumbers.org/`
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - README.md
+    - docs/*.md
+    - docs/recipes/README.md
+    - docs/recipes/*.md
+    - examples/minimal/README.md
+    - prompts/README.md
+
+website:
+  title: "Cite Your Numbers"
+  description: "Extending reproducibility to prose"
+  site-url: https://citeyournumbers.org
+  repo-url: https://github.com/owasow/plp
+  repo-branch: main
+  repo-actions: [edit, issue]
+  navbar:
+    left:
+      - text: "Start here"
+        href: index.qmd
+      - text: "The kit"
+        href: README.md
+      - text: "Specs"
+        menu:
+          - text: "Provenance file (the manifest)"
+            href: docs/provenance-file-spec.md
+          - text: "Pin handle syntax"
+            href: docs/pin-handle-syntax.md
+          - text: "Claim manifest"
+            href: docs/claim-manifest-spec.md
+          - text: "The manifest as a review interface"
+            href: docs/manifest-as-review-interface.md
+      - text: "Recipes"
+        href: docs/recipes/README.md
+      - text: "Checklist"
+        href: docs/pre-submission-checklist.md
+    right:
+      - icon: github
+        href: https://github.com/owasow/plp
+  page-footer:
+    left: "Omar Wasow, University of California, Berkeley"
+    right: "Draft site, v0.1-dev. Paper and preprint forthcoming. Fixes welcome via GitHub."
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    link-external-newwindow: true

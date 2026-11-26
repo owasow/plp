@@ -1,0 +1,43 @@
+---
+title: "Cite Your Numbers"
+subtitle: "Extending reproducibility to prose"
+toc: false
+---
+
+You rerun your analysis late in a project. A coefficient moves from 0.55 to 0.60. The table updates automatically from your code. The sentence in the introduction was typed by hand, though, and still says "0.55." Nothing warns you it is now wrong. Unless you remember to go looking, the published paper will report a number its own table contradicts.
+
+This happens routinely. Tables and figures are tied to the code that made them. The numbers in the sentences, however, are often written by hand, disconnected from their origin except by memory alone. When an analysis moves, these hand-written numbers risk being left behind. The remedy is scholarship's oldest device: **cite your numbers.**
+
+## The citation, in three steps
+
+```latex
+The effect of schooling is \pin{0.55}{education_effect} standard deviations.
+```
+
+1. **The mark.** `\pin{value}{key}` renders as plain `0.55`. The key beside it names the quantity, matching the name it carries in your R or Stata code.
+2. **The bibliography.** A *manifest*: one row per key, holding the value, the script that produced it, and the version of that script.
+3. **The text at the end.** The script itself.
+
+One line defines the macro. It is inert LaTeX, so the manuscript compiles on a coauthor's laptop, on Overleaf, and in a journal's production system with no R and no manifest present. Nobody else has to agree to anything.
+
+## Three levels, adoptable separately
+
+| Level | What you do | What you get |
+|:--|:--|:--|
+| **1. Pin** | Put `\pin{value}{key}` around each reported number | Every number in prose names its source |
+| **2. Manifest** | Record values to a provenance file; a build step checks every pin against it | The build fails on drift; updates become a reviewed diff |
+| **3. Commit** | Keep the manifest under version control | A history of every reported value, by revision |
+
+## Where to go next
+
+- **[The kit](README.md)**: the `\pin` macro, the recording script, the knitr chunks, and a runnable minimal example.
+- **[Pre-submission checklist](docs/pre-submission-checklist.md)**: ten checks for a manuscript going out without a manifest.
+- **[Recipes](docs/recipes/README.md)**: Overleaf eval-gating, the coauthor surface, externalizing tables, and more.
+
+## Why "pragmatic"
+
+If you have written an R Markdown, Quarto, or Jupyter document, you have used **literate programming**: prose and code in one file, with the numbers computed in place rather than typed. Knuth named the idea in 1984, and it solves drift in principle, because a generated number cannot go stale. In practice almost no one runs it pure: heavy models get cached, numbers get pasted, live values get frozen so a coauthor's build compiles. The honest choice was never purity versus impurity. It is between *disciplined* and *undisciplined* impurity: a shortcut that is marked, checkable, and reversible, against one taken in silence. That is **pragmatic literate programming**: impure but auditable.
+
+::: {.callout-note appearance="simple"}
+This site is a draft companion to the paper *Cite Your Numbers* (Wasow, in preparation). The source for every page is the [`owasow/plp`](https://github.com/owasow/plp) repository.
+:::

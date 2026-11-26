@@ -28,7 +28,7 @@ runnable version of exactly this):
    |---|---|---|---|
    | **LIVE** | `` `r round(mean(x),2)` `` (Rmd) / `\Sexpr{...}` (Rnw) | the data | you're at home with the data present |
    | **WARM** | `` `r pin("mean_x")` `` / `\Sexpr{pin("mean_x")}` | the manifest | a light build (Overleaf) that can't run the analysis |
-   | **PIN** | `\pin{3.24}{mean_x}` | nothing (pure LaTeX) | submission; the value is visible *and* checkable in the source |
+   | **PIN** | `\pin{3.24}{mean_x}` | nothing (pure LaTeX) | Overleaf, any text editor, submission: pure LaTeX, so the value is visible *and* checkable in the source |
    | **HARDCODE** | `\hardcode{0.05}{alpha}` | nothing | a deliberate, unlinked constant (greppable) |
    | **LEAVE** | plain text | nothing | a fixed fact with no computation behind it |
 
