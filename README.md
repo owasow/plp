@@ -72,6 +72,7 @@ says. See [`docs/pin-handle-syntax.md`](docs/pin-handle-syntax.md).
   includes the conventions for adopting projects (vendoring, lesson capture, the hub sweep).
 - `prompts/` — paste-ready AI session prompts: the CLAUDE.md install block (the `library(plp)`
   move) and delegable, gate-checked tasks like the minimal-visual-chunks refactor.
+- `docs/glossary.md` — one definition per term: pin, check, repin, manifest, key, claim pin, and the rest.
 - `docs/provenance-file-spec.md` — the manifest schema (v0, beta). Start here.
 - `docs/pin-handle-syntax.md` — the handle slot: manifest key, inline derivation (`=`), the full ladder.
 - `docs/claim-manifest-spec.md` — verbal claims in the same manifest and the same `\pin` macro,
@@ -96,14 +97,54 @@ make the paper build on Overleaf without the data?* — you solve it there and m
 for those accumulated recommendations; keeping them here is what stops the same lesson from drifting
 across three project folders. See [`docs/recipes/README.md`](docs/recipes/README.md).
 
-## `.Rmd` vs `.Rnw`
+## Formats: what changes and what doesn't
 
-The kit's chunks are written as knitr `.Rnw` (Sweave) snippets, but the pattern is the same in R
-Markdown. What differs: the **LIVE** and **WARM** forms use `\Sexpr{...}` in `.Rnw` and inline
-`` `r ...` `` in `.Rmd`. What's identical: the cold `\pin{value}{handle}` literal, `\hardcode{}{}`,
-`plp.sty`, `pin_record()`, and the manifest all transfer verbatim (`\pin`/`\hardcode` are raw LaTeX,
-so they drop straight into `.Rmd` → PDF output). Wire `plp.sty` into an `.Rmd` via the YAML header
-(`output: pdf_document: includes: in_header:`). See [`examples/minimal/`](examples/minimal/).
+The manifest, `pin_record()`, `plp.sty`, and the meaning of each form are the same everywhere.
+What changes is the syntax for the LIVE and WARM forms, and whether `\pin` can appear in the
+output at all.
+
+| format | LIVE | WARM | PIN and HARDCODE | output |
+|---|---|---|---|---|
+| LaTeX (`.tex`) | none | none | `\pin{0.55}{key}` | PDF |
+| R Sweave (`.Rnw`) | `\Sexpr{expr}` | `\Sexpr{pin("key")}` | `\pin{0.55}{key}` | PDF |
+| R Markdown (`.Rmd`) | `` `r expr` `` | `` `r pin("key")` `` | `\pin{0.55}{key}`, PDF output only | PDF, HTML, Word |
+| Quarto with R (`.qmd`) | `` `{r} expr` `` | `` `{r} pin("key")` `` | `\pin{0.55}{key}`, PDF output only | PDF, HTML, Word |
+| Quarto with Python, or Jupyter | `` `{python} expr` `` | `` `{python} pin("key")` `` | `\pin{0.55}{key}`, PDF output only | PDF, HTML, Word |
+| Word or Google Docs | none | none | none | — |
+
+**Which form to use.** In a plain `.tex` file, PIN is the only form, and the check is what
+keeps it honest. In R Markdown and Quarto, WARM is usually the better default: the number
+comes straight from the manifest, so it cannot drift and works in every output format. Use
+PIN there when you want the value visible in the source, or when a coauthor edits the
+LaTeX output.
+
+**Getting the macros in.** `\pin` and `\hardcode` are raw LaTeX. In `.tex` and `.Rnw`, add
+`\usepackage{plp}`. In R Markdown, include `plp.sty` through the YAML header
+(`output: pdf_document: includes: in_header:`); in Quarto, through `include-in-header` under
+`format: pdf`. HTML and Word output drop raw LaTeX, so a `\pin` vanishes there: use WARM for
+those outputs.
+
+**Defining `pin()`.** In R, the `chunks/02-provenance-load` chunk defines it, and the same code
+works in an `.Rmd` or `.qmd` setup chunk (see [`examples/minimal/`](examples/minimal/)). In
+Python, the kit does not ship a helper yet; a few lines do the job:
+
+```python
+import csv
+_manifest = {r["handle"]: r["value"] for r in csv.DictReader(open("pin_provenance.csv"))}
+def pin(key):
+    return _manifest[key]   # a mistyped key raises KeyError and stops the render
+```
+
+To record from Python or Stata, append rows with the same columns `pin_record()` writes; see
+the [provenance file spec](docs/provenance-file-spec.md).
+
+**What the check reads.** `scripts/check_pins.py` reads `\pin` and `\hardcode` in any of these
+source files and skips code chunks. LIVE and WARM values come straight from the data or the
+manifest, so there is nothing to compare. The check counts `\Sexpr` uses in an `.Rnw`; it does
+not count inline R or Python expressions.
+
+**Word.** There is no pin for Word. Draft in R Markdown or Quarto and render to Word with WARM
+values, or use the [pre-submission checklist](docs/pre-submission-checklist.qmd) by hand.
 
 ## Status
 

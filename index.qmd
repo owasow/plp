@@ -40,7 +40,7 @@ One line defines the macro. It is inert LaTeX, so the manuscript compiles on a c
 - **"A coauthor swears the effect used to be 0.55. Which version was that?"** A manifest under version control is a history of every reported value, by commit. See [level three](#three-levels-adoptable-separately).
 - **"I want to use AI to check, with something deterministic underneath."** An AI read-through is probabilistic: it finds real errors, misses others, raises false alarms, and may answer differently on a second run. A pinned number is checked the same way on every build. So let a model propose a number and its key, and let a script decide whether they match. See [the prompts](prompts/README.md).
 - **"I want the replication package to fall out of the build."** The manifest is the crosswalk from each reported number to its script. See [what a reviewer or replicator can do with a manifest](docs/manifest-as-review-interface.md).
-- **"My conclusions are words, not numbers, and words go stale too."** "Not supported," "significant," "all six": pin the words to a check the script can run, and the build fails when the check does. The build tests the check, not the wording, so write the check to say exactly what the sentence says. See [how claim pins work](docs/pin-handle-syntax.md#what-rung-3-catches-and-what-it-does-not) and the [claim manifest spec](docs/claim-manifest-spec.md).
+- **"My results are words and numbers, and words go stale too."** "Not supported," "significant," "all six": pin the words to a check the script can run, and the build fails when the check does. The build tests the check, not the wording, so write the check to say exactly what the sentence says. See [how claim pins work](docs/pin-handle-syntax.md#what-rung-3-catches-and-what-it-does-not) and the [claim manifest spec](docs/claim-manifest-spec.md).
 - **"I never want to be the author of the wrong number."** All nine jobs above serve this one.
 
 ## Pick your setup
@@ -57,6 +57,7 @@ None of this requires literate programming or a new editor. Find the line that m
 - **[The kit](README.md)**: the `\pin` macro, the recording script, the knitr chunks, and a runnable minimal example.
 - **[Pre-submission checklist](docs/pre-submission-checklist.qmd)**: ten checks you can run by hand today, and which of them the build would run for you.
 - **[Recipes](docs/recipes/README.md)**: building on Overleaf without the data, formatting for coauthors who don't code, keeping tables in sync, and more.
+- **[Glossary](docs/glossary.md)**: one definition for each term the kit uses.
 
 ## What is "pragmatic literate programming"?
 
