@@ -43,6 +43,15 @@ One line defines the macro. It is inert LaTeX, so the manuscript compiles on a c
 - **"My conclusions are words, not numbers, and words go stale too."** "Not supported," "significant," "all six": pin the words to a check the script can run, and the build fails when the results stop backing the wording. See the [claim manifest spec](docs/claim-manifest-spec.md) (draft; no checker yet).
 - **"I never want to be the author of the wrong number."** All nine jobs above serve this one.
 
+## Pick your setup
+
+None of this requires literate programming or a new editor. Find the line that matches how you work now.
+
+- **LaTeX on Overleaf or elsewhere, with the analysis in separate R, Stata, or Python scripts.** The most common setup, and the simplest. Your script writes the manifest, your `.tex` carries `\pin{value}{key}`, and the checker compares the two. When results change, it lists every pin that no longer matches, and you update those values. The checker runs on your computer, not on Overleaf: pull the project through Overleaf's git integration (a paid feature that many university licenses include), run the check, fix any pins, and push back. Start with [the kit](README.md) and [the provenance file](docs/provenance-file-spec.md). The recording script is in R; from Stata or Python, write the same columns to the same CSV.
+- **Quarto or R Markdown.** Numbers come straight from the manifest with `` `r pin("key")` ``, so they can't drift from it, whether you render to PDF, HTML, or Word. See the [runnable example](examples/minimal/README.md).
+- **R Sweave (`.Rnw`) on Overleaf.** Overleaf can run R, so numbers compute inside the document while coauthors edit in the browser. This takes the most setup. See [building on Overleaf without the data](docs/recipes/eval-gating-on-overleaf.md) and [formatting for coauthors](docs/recipes/coauthor-surface.md).
+- **Word or Google Docs.** There is no pin for Word yet. Run the [pre-submission checklist](docs/pre-submission-checklist.qmd) by hand. If you can draft in Quarto or R Markdown and output to Word, the second path works.
+
 ## Where to go next
 
 - **[The kit](README.md)**: the `\pin` macro, the recording script, the knitr chunks, and a runnable minimal example.
