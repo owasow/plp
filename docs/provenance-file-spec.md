@@ -147,8 +147,8 @@ on an unknown handle turns a mistyped handle into a build error, which is exactl
 - Commit `pin_provenance.csv` to the repo (Overleaf reads it through git).
 - Keep the `provenance` setup chunk **base-R only** (no `readr`/`dplyr`) so Overleaf's R needs no package
   installs.
-- **The provenance chunk must RUN on Overleaf** (it only needs the small CSV) --- do NOT eval-gate it.
-  Eval-gate only the *heavy* analysis chunks (they skip when the data file is absent, as on Overleaf).
+- **The provenance chunk must RUN on Overleaf** (it only needs the small CSV) --- do NOT switch it off there.
+  Switch off only the *heavy* analysis chunks (they skip when the data file is absent, as on Overleaf).
 - Result: Overleaf renders every `\Sexpr{pin("...")}` from the committed CSV --- no data, no models, no
   package installs. Numbers stay current for the non-R coauthors editing prose.
 

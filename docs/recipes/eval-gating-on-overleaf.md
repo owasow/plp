@@ -1,4 +1,4 @@
-# Eval-gating on Overleaf --- which chunks to switch off, and how `pin()` carries the rest
+# Building on Overleaf without the data --- which chunks to switch off, and how `pin()` carries the rest
 
 **Question it answers:** my canonical `.Rnw` runs the full analysis locally, but my
 coauthors compile it on Overleaf, where the data and the heavy packages are absent. How do

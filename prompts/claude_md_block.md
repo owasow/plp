@@ -13,8 +13,8 @@ This project uses PLP — every reported number computed and cited (a pin bound
 to a versioned source). The living reference is the kit at
 `~/Dropbox/Research/pragmatic_literate_programming/plp/` (repo `owasow/plp`).
 
-- Before improvising any PLP mechanics (pins, manifests, eval-gating, Overleaf
-  formatting, externalizing tables), read the relevant recipe in the kit's
+- Before improvising any PLP mechanics (pins, manifests, building on Overleaf without the data,
+  Overleaf formatting, externalizing tables), read the relevant recipe in the kit's
   `docs/recipes/` — most questions are already answered there.
 - Kit artifacts in this project (`plp.sty`, setup chunks, `pin_record.R`) are
   VENDORED copies; `notes/plp_vendored.md` records the kit commit they came

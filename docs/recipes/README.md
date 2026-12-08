@@ -20,12 +20,12 @@ When you migrate an insight back:
 
 | recipe | question it answers | status |
 |---|---|---|
-| [externalizing-tables.md](externalizing-tables.md) | How do I externalize every table to a committed `.tex`, DRY-ly, for a warm/cold dual-mode build? | promoted (black_education) |
-| [single-source-of-artifact.md](single-source-of-artifact.md) | How do I keep a warm/cold dual-mode build from silently drifting? | promoted (black_education) |
-| [derived-names-as-join-keys.md](derived-names-as-join-keys.md) | If I name an externalized artifact by its chunk label, am I losing provenance? | promoted (black_education) |
-| [coauthor-surface.md](coauthor-surface.md) | How do I format the canonical `.Rnw` so coauthors in Overleaf Visual mode see prose, not code? | promoted (emotions-paper) |
-| [hardcode-provenance-comment.md](hardcode-provenance-comment.md) | What should travel with a hand-kept `\hardcode` literal so it can be re-derived? | promoted (black_education) |
-| [eval-gating-on-overleaf.md](eval-gating-on-overleaf.md) | How do I make one `.Rnw` build both locally and on Overleaf (data absent) --- and why a whitelist hook, not a global `eval` default? | promoted (black_education) |
+| [Externalizing tables](externalizing-tables.md) | How do I externalize every table to a committed `.tex`, DRY-ly, for a warm/cold dual-mode build? | promoted |
+| [One source per artifact](single-source-of-artifact.md) | How do I keep a warm/cold dual-mode build from silently drifting? | promoted |
+| [Chunk labels as file names](derived-names-as-join-keys.md) | If I name an externalized artifact by its chunk label, am I losing provenance? | promoted |
+| [Formatting for coauthors in Overleaf Visual mode](coauthor-surface.md) | How do I format the canonical `.Rnw` so coauthors in Overleaf Visual mode see prose, not code? | promoted (emotions-paper) |
+| [Notes that travel with hand-kept numbers](hardcode-provenance-comment.md) | What should travel with a hand-kept `\hardcode` literal so it can be re-derived? | promoted |
+| [Building on Overleaf without the data](eval-gating-on-overleaf.md) | How do I make one `.Rnw` build both locally and on Overleaf (data absent) --- and why a whitelist hook, not a global `eval` default? | promoted |
 
 *(These three came in together from one project pass — the tables mechanism, the invariant it depends on,
 and the naming scheme that carries its provenance.)*

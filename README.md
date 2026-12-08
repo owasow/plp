@@ -69,7 +69,7 @@ did this number move?" Full spec: [`docs/provenance-file-spec.md`](docs/provenan
 
 The kit is two-directional. Code flows *out* (copy the macros, the recorder, the chunks). Doctrine
 flows *back*: when a live project raises a PLP question — *how do I externalize a table? how do I
-eval-gate on Overleaf?* — you solve it there and migrate the generalized answer into
+make the paper build on Overleaf without the data?* — you solve it there and migrate the generalized answer into
 [`docs/recipes/`](docs/recipes/), so the next project and the paper inherit it. Recipes are the home
 for those accumulated recommendations; keeping them here is what stops the same lesson from drifting
 across three project folders. See [`docs/recipes/README.md`](docs/recipes/README.md).

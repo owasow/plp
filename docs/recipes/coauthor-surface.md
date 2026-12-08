@@ -1,4 +1,4 @@
-# The coauthor surface — formatting the canonical `.Rnw` for Overleaf Visual mode
+# Formatting for coauthors — making the canonical `.Rnw` readable in Overleaf Visual mode
 
 **Question it answers:** my coauthors read and edit the canonical `.Rnw` directly in
 Overleaf — much of the time in **Visual mode**, which typesets *everything in the
@@ -21,7 +21,7 @@ Overleaf project does not even contain.
 2. **Global chunk options set once** in setup; a stub carries an option only when
    it genuinely differs (figure dimensions, `fig.keep`). In the originating
    deployment, 50 of 62 stubs went fully bare.
-3. **The setup chunk shrinks to the eval-gate minimum** — the only code that
+3. **The setup chunk shrinks to the minimum that switches heavy chunks off** — the only code that
    *must* run on Overleaf, because it is what turns every other chunk off there:
    the data-presence test, one `opts_chunk` call, one conditional `source()` of a
    build-setup file. Three lines. Captions, pipeline sourcing, and read_chunk

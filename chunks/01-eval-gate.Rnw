@@ -1,4 +1,4 @@
-%% chunks/01-eval-gate.Rnw --- setup chunk: eval-gate the heavy, data-dependent chunks.
+%% chunks/01-eval-gate.Rnw --- setup chunk: switch off the heavy, data-dependent chunks when the data is absent.
 %% Place near the top of your .Rnw. Data present (local) -> analysis chunks run; data absent
 %% (Overleaf, arXiv, a coauthor's laptop) -> they SKIP, and the document is carried by committed
 %% \input assets + \pin literals / \Sexpr{pin("...")} values.

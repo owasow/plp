@@ -19,7 +19,7 @@ pin   <- function(h) {
   unname(.pv[h])
 }
 
-## --- Eval-gate (mirrors chunks/01-eval-gate.Rnw). ---------------------------
+## --- Skip heavy chunks if data absent (mirrors chunks/01-eval-gate.Rnw). ---
 ## TRUE where the analysis data is present; flip to FALSE to simulate Overleaf
 ## or a coauthor's laptop. When FALSE the LIVE chunk skips and its number goes dark;
 ## WARM + PIN still render, because they read the manifest instead of the data.

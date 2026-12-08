@@ -27,7 +27,7 @@ call one helper on the way out:
 
 ```r
 externalize_table <- function(latex, label = knitr::opts_current$get("label")) {
-  warm  <- isTRUE(get0("not_on_overleaf", ifnotfound = TRUE))   # the eval-gate flag (see chunks/01)
+  warm  <- isTRUE(get0("not_on_overleaf", ifnotfound = TRUE))   # FALSE on Overleaf (see chunks/01)
   shown <- !isFALSE(knitr::opts_current$get("include"))         # don't externalize a hidden table
   if (warm && shown && isTRUE(knitr::is_latex_output()) &&
       !is.null(label) && nzchar(label)) {
