@@ -40,8 +40,8 @@ externalize_table <- function(latex, label = knitr::opts_current$get("label")) {
 ```
 
 The warm build writes `tables/<label>.tex` as a side effect of rendering; the cold build simply
-`\input{tables/<label>.tex}`. The chunk hook shrinks to **cold-`\input` + a warm coverage-net**, and —
-crucially — never returns knitr's raw framed output (see gotcha 4).
+`\input{tables/<label>.tex}`. The chunk hook shrinks to **cold-`\input` + a warm coverage-net**, and
+never returns knitr's raw framed output (see gotcha 4).
 
 ## Gotchas (the reason to read this instead of reinventing it)
 

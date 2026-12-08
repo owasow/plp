@@ -4,11 +4,10 @@ Paste-ready session prompts for AI-assisted work in adopting projects — the
 kit's third surface, alongside the code (`../latex/`, `../scripts/`,
 `../chunks/`) and the doctrine (`../docs/recipes/`).
 
-A prompt here is **thin by design**: it states the task, the constraints, and
+Each prompt is short: it states the task, the constraints, and
 the acceptance gate, and it points at recipes rather than duplicating them —
 the recipe is the single source of truth; the prompt is its applicator. Like
-recipes, prompts are *earned*: each one was used in a real deployment before it
-was admitted here, and carries a provenance line saying where.
+recipes, each prompt was used in a real project before it was added here, and carries a provenance line saying where.
 
 ## Using a prompt
 

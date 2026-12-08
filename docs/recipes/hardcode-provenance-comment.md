@@ -60,7 +60,7 @@ They are companions, not alternatives:
 Rule of thumb: the macro makes a hand-kept number *findable and legible*; the dated
 comment makes it *reproducible*. A hardcoded value in a serious manuscript should carry
 both. (Where the value can instead be pinned to a live source, prefer `\pin` /
-`\Sexpr{pin("...")}` --- the comment grammar is for the residual that genuinely cannot
+`\Sexpr{pin("...")}` --- the comment grammar is for the residual that cannot
 be pinned.)
 
 ## The re-verify ritual it enables

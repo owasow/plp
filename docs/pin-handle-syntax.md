@@ -104,8 +104,6 @@ R, no manifest, and no network — on Overleaf, on arXiv, at a typesetter. Verif
 
 ## What rung 3 catches, and what it does not
 
-Stated precisely, because the distinction is the point.
-
 **Caught — a wrong operand.** An author reports an effect as "0.86 standard deviations" but
 divided by the outcome's *mean* rather than its SD. Writing
 `\pin{0.86}{= (hi - lo)/sd_riot}` forces the denominator to be named; the checker evaluates
@@ -158,7 +156,7 @@ bound to its computation. **What must be hand-written is only what cannot be der
    3  undeclared literals
 ```
 
-A threshold invites gaming; a composition does not. A manifest padded with declared hardcodes
+Authors can game a threshold. Reporting the full composition gives them nothing to aim at. A manifest padded with declared hardcodes
 announces itself in the third-from-last line. This mirrors how the field treats
 pre-registration: disclosure beats a bar.
 

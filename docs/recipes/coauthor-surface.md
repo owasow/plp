@@ -19,7 +19,7 @@ Overleaf project does not even contain.
    the analysis scripts under `## ---- label ----` read_chunk markers. One source
    of truth for code that staging documents can share.
 2. **Global chunk options set once** in setup; a stub carries an option only when
-   it genuinely differs (figure dimensions, `fig.keep`). In the originating
+   it differs (figure dimensions, `fig.keep`). In the originating
    deployment, 50 of 62 stubs went fully bare.
 3. **The setup chunk shrinks to the minimum that switches heavy chunks off** — the only code that
    *must* run on Overleaf, because it is what turns every other chunk off there:

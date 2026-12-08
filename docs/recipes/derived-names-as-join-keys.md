@@ -17,8 +17,8 @@ code (the chunk)  ↔  artifact (tables/<label>.tex)  ↔  cross-reference (\lab
 That is the **same key-based chain of custody PLP uses for numbers** (`handle ↔ value ↔ script`), lifted
 one level up and pointed at a file. Because the filename is *derived* from the chunk, the key **cannot
 drift** from the code that produced it. An explicit hand-typed out-path is more *visible* at the call
-site, but it can typo or fall out of sync — the derived key cannot. So convention-over-configuration
-naming here is not hidden magic; it is **provenance by construction.**
+site, but it can typo or fall out of sync — the derived key cannot. So with convention-over-configuration
+naming, **the derived name is itself the provenance.**
 
 ## Gotchas
 

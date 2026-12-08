@@ -20,7 +20,7 @@ The effect of schooling is \pin{0.55}{education_effect} standard deviations.
 2. **The reference list.** A *manifest*: one row per key, holding the value, the script that produced it, and the version of that script.
 3. **The source.** The script that computed the number, which anyone can open and rerun.
 
-One line defines the macro. It is inert LaTeX, so the manuscript compiles on a coauthor's laptop, on Overleaf, and in a journal's production system with no R and no manifest present. Nobody else has to agree to anything.
+One line defines the macro. It is inert LaTeX, so the manuscript compiles on a coauthor's laptop, on Overleaf, and in a journal's production system with no R and no manifest present. Coauthors don't need to change how they work.
 
 ## Three levels, adoptable separately
 
@@ -34,24 +34,24 @@ One line defines the macro. It is inert LaTeX, so the manuscript compiles on a c
 
 - **"My coauthors write on Overleaf, which won't run my R, and some of them don't code at all."** `\pin` is plain LaTeX, so the manuscript compiles anywhere and a coauthor can edit around every number. See [how to make the document build on Overleaf](docs/recipes/eval-gating-on-overleaf.md) and [what a non-coding coauthor sees and edits](docs/recipes/coauthor-surface.md).
 - **"I changed a specification last week and need every affected number updated."** The build checks every pin against the manifest and hands you a diff of what moved. See [the provenance file](docs/provenance-file-spec.md).
-- **"I'm submitting next week and want to know every number is right."** Proofreading becomes a list of forty rows, not forty pages. Start with the [pre-submission checklist](docs/pre-submission-checklist.md).
+- **"I'm submitting next week and want to know every number is right."** Proofreading becomes a list of forty rows, not forty pages. Start with the [pre-submission checklist](docs/pre-submission-checklist.qmd).
 - **"My model runs for hours, or the data can't leave the enclave, and the paper still has to build."** Record the result once, pin it, and keep writing. See [the kit](README.md) for the switch that skips heavy analysis when the data is absent, and for the recording script.
 - **"Someone just emailed asking where a number came from."** A manifest answers in one line, and it survives when the deposited code is pruned. See [what a reviewer or replicator can do with a manifest](docs/manifest-as-review-interface.md).
 - **"A coauthor swears the effect used to be 0.55. Which version was that?"** A manifest under version control is a history of every reported value, by commit. See [level three](#three-levels-adoptable-separately).
-- **"I want to use AI to check, with something deterministic underneath."** A model may propose a number and its key; a script decides whether they match. See [the prompts](prompts/README.md).
+- **"I want to use AI to check, with something deterministic underneath."** An AI read-through is probabilistic: it finds real errors, misses others, raises false alarms, and may answer differently on a second run. A pinned number is checked the same way on every build. So let a model propose a number and its key, and let a script decide whether they match. See [the prompts](prompts/README.md).
 - **"I want the replication package to fall out of the build."** The manifest is the crosswalk from each reported number to its script. See [what a reviewer or replicator can do with a manifest](docs/manifest-as-review-interface.md).
 - **"My conclusions are words, not numbers, and words go stale too."** "Not supported," "significant," "all six": pin the words to a check the script can run, and the build fails when the results stop backing the wording. See the [claim manifest spec](docs/claim-manifest-spec.md) (draft; no checker yet).
-- **"I never want to be the author of the wrong number."** That is the job the other nine do on the side.
+- **"I never want to be the author of the wrong number."** All nine jobs above serve this one.
 
 ## Where to go next
 
 - **[The kit](README.md)**: the `\pin` macro, the recording script, the knitr chunks, and a runnable minimal example.
-- **[Pre-submission checklist](docs/pre-submission-checklist.md)**: ten checks for a manuscript going out without a manifest.
+- **[Pre-submission checklist](docs/pre-submission-checklist.qmd)**: ten checks you can run by hand today, and which of them the build would run for you.
 - **[Recipes](docs/recipes/README.md)**: building on Overleaf without the data, formatting for coauthors who don't code, keeping tables in sync, and more.
 
 ## What is "pragmatic literate programming"?
 
-If you have written an R Markdown, Quarto, or Jupyter document, you have used **literate programming**: prose and code in one file, with the numbers computed in place rather than typed. Knuth named the idea in 1984, and in its pure form it solves drift outright: every number is recomputed from the raw data on every build, so nothing can go stale. In practice almost no one runs it pure. Heavy models get cached, numbers get pasted, live values get frozen so a coauthor's build compiles. Each of those is a stored result standing in for a live computation, and each can be done two ways. A cached model with no record of when it was made will silently feed last month's estimates into this month's paper; the same cache behind a labeled switch, stamped with the script and date that produced it, and rebuilt from scratch on demand, cannot. A `0.55` typed into a sentence is bound to nothing; the same `0.55` written as `\pin{0.55}{education_effect}` is checked against its source on every build. The honest choice was never purity versus impurity. It is between *disciplined* and *undisciplined* impurity: a shortcut that is marked, checkable, and reversible, against one taken in silence. That is **pragmatic literate programming**: impure but auditable.
+If you have written an R Markdown, Quarto, or Jupyter document, you have used **literate programming**: prose and code in one file, with the numbers computed in place rather than typed. Knuth named the idea in 1984, and in its pure form it solves drift outright: every number is recomputed from the raw data on every build, so nothing can go stale. In practice almost no one runs it pure. Heavy models get cached, numbers get pasted, live values get frozen so a coauthor's build compiles. Each of those is a stored result standing in for a live computation. A `0.55` typed into a sentence is bound to nothing; the same `0.55` written as `\pin{0.55}{education_effect}` is checked against its source on every build. The real choice is between *disciplined* and *undisciplined* impurity: a shortcut that is marked, checkable, and reversible, against one taken in silence. That is **pragmatic literate programming**: impure but auditable.
 
 ::: {.callout-note appearance="simple"}
 This site is a draft companion to the paper *Cite Your Numbers* (Wasow, in preparation). The source for every page is the [`owasow/plp`](https://github.com/owasow/plp) repository.

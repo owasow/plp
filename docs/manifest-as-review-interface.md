@@ -84,8 +84,8 @@ Every row already carries `script`, `script_version`, `source`, `generated`. A r
 wants to know where `-0.033` came from gets a file path, a git SHA, a dataset, and a
 timestamp — without running anything, without the data, and without the author's help.
 
-This is what makes the manifest degrade well: **a pin degrades, a link 404s**
-(`../notes/executable_citation_2026-08-06.md`). Five years on, when the archive is gone and
+This is what makes the manifest degrade well: **a manifest keeps working after links break.**
+Five years on, when the archive is gone and
 the cluster is decommissioned, the manifest still records what was computed, by which script
 version, and what the answer was. Compare the four funded UK research databases that have
 simply gone dark.
@@ -134,9 +134,9 @@ labels**, not a deficiency in LaTeX.
 
 This also supplies the missing mechanism for an earlier finding: papers audited *with* their
 SI yield **2.1× more substantive flags** than the same papers audited main-text-only (paired
-design, `si_paired_design.md`). That was read as "more material, more opportunities." The
+design). That was read as "more material, more opportunities." The
 better reading is that the boundary is itself the drift surface — you find more not because
-there is more text, but because you can finally see both sides of a join nothing else checks.
+there is more text, but because you can see both sides of a join nothing else checks.
 
 ## What this asks for, concretely
 
@@ -154,7 +154,7 @@ Ordered by cost. The first costs nothing and is not ours to ask twice.
 3. **Report the composition statistic in the paper**, the way a power analysis or a
    pre-registration link is reported. One line: *"Of 63 reported numbers, 44 are bound to the
    analysis manifest, 6 are declared constants, 13 are unbound."* That number will be
-   embarrassing at first. That is the point — it is embarrassing now and merely invisible.
+   embarrassing at first. The number was always this bad. Reporting it makes it visible.
 
 ## Limits, stated plainly
 

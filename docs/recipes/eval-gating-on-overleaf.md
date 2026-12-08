@@ -68,7 +68,7 @@ whitelist, not the chunk's own flag, has the last word.
 This is what `opts_hooks` is *for*. The feature exists to enforce cross-cutting option policy
 an individual chunk can't anticipate (the canonical use: derive `fig.height` from a set
 `fig.width`); a policy layer that chunks could override would enforce nothing, so
-**last-word semantics is the whole point.** The hook also **sees each chunk's `label`**,
+**what matters is that the hook has the last word.** The hook also **sees each chunk's `label`**,
 which a global default cannot --- so it makes a *per-chunk* decision, not a uniform stamp.
 Precedence and per-chunk visibility are both required for a whitelist that overrides local
 flags, and only the hook has both.

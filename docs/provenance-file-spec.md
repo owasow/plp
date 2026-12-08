@@ -141,7 +141,7 @@ pin   <- function(h) {                                   # warm accessor, mirror
 ```
 Then in prose: `\Sexpr{pin("acme_fear")}` renders `-0.033` from the manifest. Intentional parallel: R
 `pin("h")` is the warm face, LaTeX `\pin{value}{h}` the cold face --- same handle, same file. The `stop()`
-on an unknown handle turns a mistyped handle into a build error, which is exactly what you want.
+on an unknown handle turns a mistyped handle into a build error, which is what you want.
 
 **Step 2 --- make Overleaf render it.** Overleaf runs knitr on `.Rnw`, so:
 - Commit `pin_provenance.csv` to the repo (Overleaf reads it through git).
@@ -173,7 +173,7 @@ threshold, a magic constant. It warrants *flagging*, not a computation link. Kee
 - **Optional v1 --- one inventory.** For a single audit of *all* reported numbers, log hardcodes to the same
   `pin_provenance.csv` with `type=hardcode`, the `reason` in `note`, and empty `script`/`script_version`
   (they have none, by design). The manifest then lists everything --- PINs fully provenanced, HARDCODEs
-  flagged-but-unlinked --- and the empty provenance columns are themselves the honest signal "deliberate
+  flagged-but-unlinked --- and the empty provenance columns are themselves the signal "deliberate
   literal, not a computed result."
 
 Keeps the four-state continuum intact in the tooling: LIVE (compute) / PIN (link + check) / HARDCODE

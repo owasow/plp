@@ -1,0 +1,151 @@
+---
+title: "Pre-submission checklist: numbers in prose"
+---
+
+```{r}
+#| label: manifest
+#| include: false
+# Every statistic on this page is read from the paper's manifest (vendored copy;
+# provenance in data/README.md). The figures inside the "Observed" examples are
+# quotations from audited papers, not statistics, and are typed as quoted.
+m <- read.csv(file.path("..", "data", "audit_manifest.csv"), stringsAsFactors = FALSE)
+pin <- function(h) {
+  v <- m$value[m$handle == h]
+  if (length(v) != 1) stop("no manifest handle: ", h)
+  v
+}
+pct <- function(h) paste0(pin(h), "%")
+```
+
+Ten checks for the numbers in a manuscript's sentences. You can run every one by hand today, in Word or LaTeX, with no setup. Each check also says what changes once your numbers are cited, because the point of running this list by hand is to notice how much of it a build could run for you.
+
+The evidence comes from an audit of `r pin("n_papers")` articles in the *APSR* and *AJPS*. In `r pct("pct_papers_any_surviving")` of them, at least one sentence disagreed with the paper's own tables in a way that could change a reader's conclusion and that survived an adversarial second look. Assume your paper has one too. The question is where.
+
+**One caveat before you start.** The audit's flags are screened candidates. Under adversarial review, `r pct("pct_refut_refuted")` of the substantive ones were refuted: significance conventions vary, an omitted category explains a lot, and some apparent errors are the reader's. Expect false alarms. Running a check is cheap; confirming a hit is the work.
+
+## At a glance
+
+| Check | Once your numbers are cited | |
+|:--|:--|:--|
+| 1. Significance claims | Words like "significant" pinned to a test the script runs | Not yet |
+| 2. Numbers computed between table and sentence | Computed in the script and pinned | Automatic |
+| 3. Direction words | Same mechanism as check 1 | Not yet |
+| 4. Cross-references, captions, headers | Tables written by the script carry their own headers | Mostly manual |
+| 5. Sample sizes | One N, computed once, pinned everywhere | Automatic |
+| 6. Rounding | One formatter, applied once | Automatic |
+| 7. Abstract against body | Automatic for every pinned number in the abstract | Partly |
+| 8. Arithmetic identities | Written as assertions the build runs | Partly |
+| 9. One variable across tables | Only the author can see it | Manual |
+| 10. Consistent definitions | A quantity defined once in the script | Partly |
+
+**Automatic** means the build compares each pinned number with the [manifest](provenance-file-spec.md) and fails on a mismatch. **Not yet** means the mechanism is specified in the [claim manifest spec](claim-manifest-spec.md) but has no checker yet.
+
+---
+
+## Tier 1: highest stakes. Do these even if you do nothing else.
+
+### ☐ 1. Every significance claim, against the table it comes from
+
+**The audit's most consequential class: `r pin("flags_significance_stars")` flags, and `r pct("pct_subst_significance_stars")` of them judged substantive. Only `r pct("surv_significance_stars")` of those survived review, so verify before you rewrite.**
+
+Check every "significant," "not significant," "marginally," "precisely estimated," `p < .05`, and every star count. Recompute `b/se` and compare it with the stars actually printed. Confirm that the threshold the *table note* declares matches the one the *sentence* assumes, and that one-tailed and two-tailed are consistent between them.
+
+*Observed:* a paper described an interaction as "marginally significant (at 0.1 one-tailed)" where the coefficient carried no marker at all, in a table whose note declared two-tailed thresholds. The companion claim in the same sentence was correct.
+
+> **Once your numbers are cited: not yet automatic.** Pinning the coefficient and its standard error ties those numbers to the script. The word "significant" is a claim about them, and a claim pin would make the build fail when the test stops backing the word. That is specified in the [claim manifest spec](claim-manifest-spec.md), with no checker yet. Until then, this check stays manual.
+
+### ☐ 2. Every number you computed *between* the table and the sentence
+
+Any ratio, percentage change, "X times larger," "in standard deviation units," sum of two coefficients, `exp(b) − 1`, or effect expressed as a headcount. These are **last-mile calculations**: the table has the inputs, the script has the inputs, and the arithmetic between them exists nowhere but your head. For each one, write the operation down and redo it, including which denominator you used.
+
+The audit records these as magnitude mismatches, a class that also includes plain transcription slips: `r pin("flags_magnitude")` flags, `r pct("pct_subst_magnitude")` judged substantive, and `r pct("surv_magnitude")` of those surviving review.
+
+*Observed:* an effect divided by a standard deviation gave 62%, reported as "almost 80%"; the same operation two paragraphs later disagreed with both the table and itself. Another paper described a treatment effect as "more than 50%" on one page and "almost 50%" on the next; the table implies 44.6%.
+
+> **Once your numbers are cited: automatic.** Do the last calculation in the script, record the result, and pin it in the sentence. The build checks it on every run, so there is no hand arithmetic left to redo.
+
+### ☐ 3. Every direction word
+
+**A small class with high stakes: `r pin("flags_sign")` flags, `r pct("pct_subst_sign")` judged substantive, and `r pct("surv_sign")` of those surviving review.**
+
+"Higher," "lower," "increases," "more likely," "treatment group," "positive." Confirm the sign in the table, and confirm the *labels*: which arm is treatment, which category is omitted.
+
+*Observed:* directional errors cluster in **control variables** rather than headline results, the coefficients nobody re-reads. Check the ones you stopped caring about.
+
+> **Once your numbers are cited: not yet automatic.** "Increases" is a claim about a sign, the same mechanism as check 1. Pinning the coefficient catches a wrong magnitude but not a wrong word.
+
+---
+
+## Tier 2: high volume, low cost.
+
+### ☐ 4. Cross-references, captions, and table headers
+
+Does "Table 3" point at Table 3? Does a caption describe the table above it, or the one it was copied from? Does a column header name a transform that was actually applied? Does an SI page reference land on the right page?
+
+*Observed:* a caption carried over from the preceding table; a header naming a log transform that was not applied; text pointing to an appendix table that does not discuss the quantity claimed.
+
+> **Once your numbers are cited: mostly manual.** These are not number problems, so pins do not touch them. Two things help. Tables the script writes, headers included, can't drift from the model that made them (see [externalizing tables](recipes/externalizing-tables.md)). LaTeX's `\ref` keeps table numbers right, which is one reason this class is worst in Word.
+
+### ☐ 5. Every sample size, and make them reconcile
+
+**Mostly cosmetic: `r pin("flags_sample_size")` flags, `r pct("pct_subst_sample_size")` judged substantive. When it goes wrong, it goes badly wrong.**
+
+Every N in prose, in the abstract, in table footers, in arm descriptions. Add up subgroups and confirm they equal the total. Confirm treatment plus control equals N.
+
+*Observed:* one paper's abstract reported 9,928 respondents; its own summary-statistics tables sum to 10,726. The prose was internally consistent, with county counts *and* the three treatment arms both summing to exactly 9,928, so the 798-person gap sat squarely between prose and tables. Two of the four county figures were digit transpositions.
+
+> **Once your numbers are cited: automatic.** One N, computed once in the script, pinned everywhere it appears. The abstract, the footers, and the arm descriptions all read the same record.
+
+### ☐ 6. Rounding, once, consistently
+
+**`r pin("flags_rounding")` flags, and `r pct("pct_subst_rounding")` were substantive. They are free to fix.**
+
+Pick a precision and hold it. Check that a value rounded in prose matches the table under *one* rule.
+
+*Observed:* four allocations from a single table row rounded in one sentence with no consistent rule: two up from `.29` and `.39`, two down from `.65` and `.87`. Elsewhere, a coefficient of −0.136 was reported as "13 percentage points" in eight places. That is not eight errors but one decision propagated by hand, and eight places to miss if you ever re-round.
+
+> **Once your numbers are cited: automatic.** Rounding happens once, in the formatter that writes the value, so every appearance agrees and re-rounding is a one-line change.
+
+---
+
+## Tier 3: cross-cutting checks that catch what the classes miss.
+
+### ☐ 7. Read the abstract against the body, as a stranger
+
+Abstracts are rewritten last, often at an editor's prompting, and are the sentences most likely to be quoted.
+
+*Observed:* an abstract giving a date range of 2005–16 while the body said 2004–16 twice and the summary statistics said 2005; a headline effect reported as 10% in the abstract and 12 percentage points twice in the body.
+
+> **Once your numbers are cited: partly automatic.** Every number in the abstract that is pinned gets checked like any other. The abstract's wording, and any number left typed by hand, still needs this read.
+
+### ☐ 8. Arithmetic identities on your own numbers
+
+Closed-form checks needing nothing external. Subgroups sum to the total. Shares sum to 100. Percentages and counts agree with each other.
+
+*Observed:* three partitions of one 1,276-person sample summing to 1,359, 1,282 and 1,362, while the gender split reconciled exactly, which identified the true denominator.
+
+> **Once your numbers are cited: partly automatic.** Write each identity as an assertion in the script that records the numbers, such as `stopifnot(sum(arms) == n_total)`. The build then stops before a broken identity reaches the manuscript. This is good script hygiene more than citation, but the record is where it naturally lives.
+
+### ☐ 9. Read one variable *across* all your tables
+
+Pick a control that appears in every model. Its coefficient and standard error should move a little, not jump.
+
+*Observed:* in one appendix table, two rows sat under each other's labels. The tell was the standard error: 0.04 belonged to the lagged dependent variable in all eight of the paper's other tables. **No sentence cited that table**, so no check of prose against tables could have caught it. This one is invisible to AI screeners and to journal audits alike; only the author is positioned to notice.
+
+> **Once your numbers are cited: manual.** No sentence points at the problem, so there is nothing for a pin to check.
+
+### ☐ 10. Find where you did it right, and be consistent
+
+Most papers that get something wrong do the same thing correctly elsewhere: they state the derivation rule, report the confidence interval, name the denominator. That is your own internal control. If you defined a quantity on page 4 (`β₁ + β₂`), confirm you used that definition on page 6.
+
+*Observed:* one paper defined its derivation rule explicitly and violated it two pages later.
+
+> **Once your numbers are cited: partly automatic.** A quantity computed once in the script and pinned can't be quietly recomputed a different way on page 6. Definitions stated only in words still need this read.
+
+---
+
+## After the checklist
+
+If this took an afternoon, most of it could have been a build step. Four checks become automatic once your numbers are cited, three more become partly automatic, and the significance and direction checks are next, once claim pins have a checker. What stays manual is cross-references, reading across tables, and judging whether the *sentence* around a correct number says the right thing.
+
+To start, see [the three levels](../index.qmd#three-levels-adoptable-separately), the [pin handle syntax](pin-handle-syntax.md), and [the kit](../README.md), which includes the script that runs the checks.

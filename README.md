@@ -54,8 +54,8 @@ Start from [`examples/minimal/`](examples/minimal/): `Rscript analysis.R` then k
   dispatching on the predicate's return type (draft; no checker yet).
 - `docs/manifest-as-review-interface.md` — the reader's side: what a shipped manifest gives a
   referee, editor, or replicator, and what to ask journals for (draft).
-- `docs/pre-submission-checklist.md` — ten checks, ordered by measured yield, for a manuscript
-  going out without a manifest. The long form lives in
+- `docs/pre-submission-checklist.qmd` — ten checks you can run by hand, each marked with
+  what citing your numbers would automate. Statistics are read from `data/audit_manifest.csv`. The long form lives in
   `Research_Overview/Resources/cite_your_numbers_presubmission_checklist.md`.
 - `prompts/` — read-only AI prompts (pre-adoption audit; retrofit). *(coming)*
 

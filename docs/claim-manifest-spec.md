@@ -55,7 +55,7 @@ In Sandwich and Guildford, the working class gives
 Numeric result → compare. Boolean result → must be `TRUE`.
 
 **Prefer the manifest-backed form for real claims.** A compound predicate inlined into a
-sentence destroys the prose it is meant to protect — which is exactly why slot 2 accepts a
+sentence destroys the prose it is meant to protect — which is why slot 2 accepts a
 handle.
 
 ## ★★ Operands must be handles, not bare variables
@@ -90,7 +90,7 @@ behind "significant", the two subgroup means behind "larger than", the SE behind
 identified."
 
 So adopting claim pins means the manifest records **everything a claim depends on**, displayed
-or not. That is a real scope expansion and the honest cost of this extension.
+or not. That is a real scope expansion and the cost of this extension.
 
 Two things make it bearable:
 
@@ -178,8 +178,7 @@ single-operand predicate is worth a warning.
 
 A manifest that only stored the predicate would need the data to say anything. Storing the
 **evaluated result** means the row is a durable record of what was checked and what the answer
-was at that build — so the claim degrades gracefully when the archive does not survive
-(`../notes/executable_citation_2026-08-06.md`: a pin degrades, a link 404s).
+was at that build — so the claim degrades gracefully when the archive does not survive.
 
 ### Why `threshold` is its own column
 
@@ -214,7 +213,7 @@ CLAIM FAILED  claim_17  (code/04_claims.R, a1b2c3d)
   This sentence needs rewriting, not re-running.
 ```
 
-That last line is the point. A number can be regenerated; an argument cannot.
+A rerun fixes a stale number. A stale argument needs the author.
 
 ## Reporting
 
@@ -283,7 +282,7 @@ same manifest. Consequences worth stating:
    claim and value manifests, applied one level out.
 3. A checker can report **per document and in total**, which makes SI coverage visible instead
    of assumed. Appendix material is measurably more error-dense — the paired design found flags
-   per checkable number rising 38% once the SI is in scope (`si_paired_design.md`).
+   per checkable number rising 38% once the SI is in scope.
 
 The manifest does not replace cross-referencing and is not a substitute for `\ref` — keep using
 it, and `xr` in the rarer case where the appendix really is a separate compilation. `\ref` owns

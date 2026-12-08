@@ -1,0 +1,50 @@
+handle,value,note,script,script_version,source,generated,type
+n_papers,200,articles in the frame,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+n_prose_numbers,18313,all numbers appearing in prose,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+n_checkable,7082,prose numbers with a table referent,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_checkable,39,share of prose numbers with a table referent,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+n_flags,770,candidate discrepancies,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+n_substantive,332,candidates judged to change a reader's conclusion,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+papers_any_flag,181,articles with at least one flag,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_papers_any_flag,90,share with at least one flag,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+papers_any_substantive,133,articles with at least one substantive flag,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_papers_any_substantive,66,share with at least one substantive flag,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+papers_any_surviving,107,articles with at least one substantive flag surviving adversarial review,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_papers_any_surviving,54,share with at least one surviving substantive flag,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+papers_clean,19,articles with no flags at all,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+dens_q1_mean_flags,2,"mean flags, least table-dense quartile",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+dens_q4_mean_flags,5.4,"mean flags, most table-dense quartile",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+dens_q1_per_100,21.4,"flags per 100 checkable numbers, least dense quartile",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+dens_q4_per_100,8.2,"flags per 100 checkable numbers, most dense quartile",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+dens_rho_count,0.49,"Spearman rho, table density vs absolute flag count",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+median_flags_per_paper,3,"median flags per article, zeros included",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+si_available,184,articles whose SI was retrievable and readable,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+refut_adjudicated,332,substantive flags put through the adversarial pass,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_refut_refuted,29,share refuted under adversarial review,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_refut_survives,64,share surviving adversarial review,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_refut_unclear,7,share unclear,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+calib_high,95,survival of flags the screener marked high confidence,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+calib_medium,62,survival of flags the screener marked medium confidence,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+calib_low,46,survival of flags the screener marked low confidence,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+ajps_subst_per100,4.7,AJPS substantive flags per 100 checkable numbers (exposure-normalised),code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+apsr_subst_per100,4.6,APSR substantive flags per 100 checkable numbers (exposure-normalised),code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+trend_slope,0.24,"OLS slope, prose numbers per article on year",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+trend_se,1.21,standard error of that slope,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_cross_boundary,42,"APPROXIMATE. Share of FLAGS whose prose and referent sit on opposite sides of the main/SI split. Keyword classifier over free-text location/table_ref (A11). NOT a rate -- there is no denominator, since coverage.tsv does not record where checkable numbers sit.",code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,approx
+flags_other,246,flags of type other,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_subst_other,24,share of other flags judged substantive,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+surv_other,55,survival rate of other flags under refutation (n=60),code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+flags_magnitude,182,flags of type magnitude,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_subst_magnitude,60,share of magnitude flags judged substantive,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+surv_magnitude,79,survival rate of magnitude flags under refutation (n=110),code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+flags_significance_stars,117,flags of type significance_stars,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_subst_significance_stars,98,share of significance_stars flags judged substantive,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+surv_significance_stars,47,survival rate of significance_stars flags under refutation (n=115),code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+flags_sample_size,107,flags of type sample_size,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_subst_sample_size,7,share of sample_size flags judged substantive,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+surv_sample_size,100,survival rate of sample_size flags under refutation (n=8),code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+flags_rounding,75,flags of type rounding,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_subst_rounding,0,share of rounding flags judged substantive,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+flags_sign,43,flags of type sign,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+pct_subst_sign,91,share of sign flags judged substantive,code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
+surv_sign,77,survival rate of sign flags under refutation (n=39),code/01_audit_data.R,e9114d9,coverage.tsv;findings.tsv;refutation/verdicts.tsv,2026-08-10T08:02:11-0700,stat
