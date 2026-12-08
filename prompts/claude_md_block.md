@@ -10,8 +10,9 @@ living reference, the vendoring rule, and the lesson-capture duty.
 ## PLP (Pragmatic Literate Programming)
 
 This project uses PLP — every reported number computed and cited (a pin bound
-to a versioned source). The living reference is the kit at
-`~/Dropbox/Research/pragmatic_literate_programming/plp/` (repo `owasow/plp`).
+to a versioned source). The living reference is the kit, repo
+https://github.com/owasow/plp (site: https://citeyournumbers.org). Keep a local
+clone at [PATH TO YOUR CLONE OF owasow/plp] and read from it.
 
 - Before improvising any PLP mechanics (pins, manifests, building on Overleaf without the data,
   Overleaf formatting, externalizing tables), read the relevant recipe in the kit's

@@ -27,9 +27,9 @@ The evidence comes from an audit of `r pin("n_papers")` articles in the *APSR* a
 
 | Check | Once your numbers are cited | |
 |:--|:--|:--|
-| 1. Significance claims | Words like "significant" pinned to a test the script runs | Not yet |
+| 1. Significance claims | Automatic for each "significant" pinned to a test the script runs | Partly |
 | 2. Numbers computed between table and sentence | Computed in the script and pinned | Automatic |
-| 3. Direction words | Same mechanism as check 1 | Not yet |
+| 3. Direction words | Automatic for each direction word pinned to a sign test | Partly |
 | 4. Cross-references, captions, headers | Tables written by the script carry their own headers | Mostly manual |
 | 5. Sample sizes | One N, computed once, pinned everywhere | Automatic |
 | 6. Rounding | One formatter, applied once | Automatic |
@@ -38,7 +38,7 @@ The evidence comes from an audit of `r pin("n_papers")` articles in the *APSR* a
 | 9. One variable across tables | Only the author can see it | Manual |
 | 10. Consistent definitions | A quantity defined once in the script | Partly |
 
-**Automatic** means the build compares each pinned number with the [manifest](provenance-file-spec.md) and fails on a mismatch. **Not yet** means the mechanism is specified in the [claim manifest spec](claim-manifest-spec.md) but has no checker yet.
+**Automatic** means the build compares each pinned number with the [manifest](provenance-file-spec.md) and fails on a mismatch. **Partly** means the build checks whatever you pin, and the rest stays a manual read.
 
 ---
 
@@ -52,7 +52,7 @@ Check every "significant," "not significant," "marginally," "precisely estimated
 
 *Observed:* a paper described an interaction as "marginally significant (at 0.1 one-tailed)" where the coefficient carried no marker at all, in a table whose note declared two-tailed thresholds. The companion claim in the same sentence was correct.
 
-> **Once your numbers are cited: not yet automatic.** Pinning the coefficient and its standard error ties those numbers to the script. The word "significant" is a claim about them, and a claim pin would make the build fail when the test stops backing the word. That is specified in the [claim manifest spec](claim-manifest-spec.md), with no checker yet. Until then, this check stays manual.
+> **Once your numbers are cited: automatic for each claim you pin.** Write the word with the test beside it, as in `\pin{significant}{= p_treat < 0.05}`, and the build fails if the test fails. The build checks the test, not the wording: a test that says less than the sentence will pass while the sentence is wrong, so read each test aloud against its sentence. Significance words you leave unpinned stay manual.
 
 ### ☐ 2. Every number you computed *between* the table and the sentence
 
@@ -72,7 +72,7 @@ The audit records these as magnitude mismatches, a class that also includes plai
 
 *Observed:* directional errors cluster in **control variables** rather than headline results, the coefficients nobody re-reads. Check the ones you stopped caring about.
 
-> **Once your numbers are cited: not yet automatic.** "Increases" is a claim about a sign, the same mechanism as check 1. Pinning the coefficient catches a wrong magnitude but not a wrong word.
+> **Once your numbers are cited: automatic for each word you pin.** "Increases" is a claim about a sign, so pin it to one, as in `\pin{increases}{= b_teachers > 0}`. Pinning only the coefficient catches a wrong magnitude but not a wrong word.
 
 ---
 
@@ -146,6 +146,6 @@ Most papers that get something wrong do the same thing correctly elsewhere: they
 
 ## After the checklist
 
-If this took an afternoon, most of it could have been a build step. Four checks become automatic once your numbers are cited, three more become partly automatic, and the significance and direction checks are next, once claim pins have a checker. What stays manual is cross-references, reading across tables, and judging whether the *sentence* around a correct number says the right thing.
+If this took an afternoon, most of it could have been a build step. Three checks become automatic once your numbers are cited, and five more become automatic for every number or word you pin. What stays manual is cross-references, reading across tables, and judging whether the *sentence* around a correct number says the right thing.
 
 To start, see [the three levels](../index.qmd#three-levels-adoptable-separately), the [pin handle syntax](pin-handle-syntax.md), and [the kit](../README.md), which includes the script that runs the checks.

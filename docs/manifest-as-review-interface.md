@@ -172,8 +172,8 @@ Ordered by cost. The first costs nothing and is not ours to ask twice.
   exposure or it creates exactly the wrong incentive. (In Study A the raw per-paper rates
   differ across journals; normalized per checkable number they are 4.7 vs 4.6 substantive per
   100 — indistinguishable. The raw gap was entirely an exposure artifact.)
-- **None of this is implemented.** No checker reads claims yet; `check_pins.py` handles the
-  numeric half. This document argues a position; it does not describe shipped behavior.
+- **Most of this is not implemented.** `check_pins.py` checks numeric pins and inline claim pins.
+  The reporting and journal-facing proposals here argue a position; they do not describe shipped behavior.
 
 ## Why this framing is worth adopting
 

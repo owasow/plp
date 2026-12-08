@@ -295,8 +295,10 @@ the second is ours.
 
 ## Status and limits
 
-- **Draft.** Not implemented; no checker yet. `plp.sty` needs **no change** — `\pin` already
-  renders slot 1 and ignores slot 2, so a verbal pin compiles today.
+- **Partly implemented.** `check_pins.py` evaluates inline claim pins (`\pin{claim}{= test}`):
+  a boolean result must be `TRUE`, or the check reports a mismatch. Claims stored as `TRUE`/`FALSE`
+  rows in the manifest run in one adopting project's own build code and are not yet in the kit.
+  `plp.sty` needs **no change** — `\pin` renders slot 1 and ignores slot 2, so a verbal pin compiles today.
 - Not every claim reduces to a predicate. "Substantively large" should not have a handle.
 - The predicate can itself be inverted — the Battaglini failure one level up. Mitigation is
   the same: it sits beside the claim and is reviewable.
