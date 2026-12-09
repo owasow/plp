@@ -48,7 +48,7 @@ website:
         href: https://github.com/owasow/plp
   page-footer:
     left: "Omar Wasow, University of California, Berkeley"
-    right: "Draft site, v0.2. Paper and preprint forthcoming. Fixes welcome via GitHub."
+    right: "Draft site, v0.3. Paper and preprint forthcoming. Fixes welcome via GitHub."
 
 format:
   html:
