@@ -36,6 +36,11 @@ you use.
 **drift.** A pinned value that no longer matches the manifest, usually because the analysis
 changed after the sentence was written. The check finds it; a repin fixes it.
 
+**retired row.** A manifest row its script no longer makes. Recording never deletes rows, so
+a retired row keeps its last value and still resolves. The check lists retired rows, flags
+any that prose still cites, and `--prune` removes the rest. See
+[retired rows](provenance-file-spec.md#retired-rows-the-manifest-only-grows).
+
 **claim pin.** A pin whose second slot is a test rather than a key:
 `\pin{significant}{= p_treat < 0.05}`. The test must come out `TRUE`, or the check fails. The
 check tests the test, not the wording, so write the test to say what the sentence says. See

@@ -40,6 +40,7 @@ required reading to implement): `manifest_backed_sexpr.md` and `docs/cite-your-n
 | `value` | yes | the number **exactly as it should appear in prose** (already rounded/formatted by the script) | `-0.033` |
 | `note` | yes | plain-English description --- this is the human-readable half | `ACME via fear (mediation effect)` |
 | `script` | yes | relative path of the file that produced it | `code/03_supplementary_analyses.R` |
+| `chunk` | recommended | the knitr chunk that produced it (auto-filled during a knit); with `script`, it names the row's producer | `mediation-fit` |
 | `script_version` | yes | git short SHA at generation (or a file hash if not under git) | `a1b2c3d` |
 | `source` | yes | the dataset/source it derives from | `data/analysis.rds` |
 | `generated` | yes | ISO-8601 timestamp this row was written | `2026-07-21T08:20:00-0700` |
@@ -72,18 +73,24 @@ value --- a single point of truth:
 pin_record <- function(handle, value, note = "", source = "",
                        script = NA_character_, type = NA_character_,
                        file = "pin_provenance.csv") {
-  version <- tryCatch(system("git rev-parse --short HEAD", intern = TRUE),
+  version <- tryCatch(system("git rev-parse --short HEAD", intern = TRUE, ignore.stderr = TRUE),
                       warning = function(w) NA_character_, error = function(e) NA_character_)
   stamp   <- format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z")
+  in_knit <- isTRUE(getOption("knitr.in.progress"))
+  if (is.na(script) && in_knit) script <- knitr::current_input()   # the .Rnw/.Rmd/.qmd itself
+  chunk   <- if (in_knit) knitr::opts_current$get("label") else NA_character_
   row <- data.frame(handle = handle, value = as.character(value), note = note,
-                    script = script, script_version = version, source = source,
-                    generated = stamp, type = type, stringsAsFactors = FALSE)
+                    script = script, chunk = chunk %||% NA_character_, script_version = version,
+                    source = source, generated = stamp, type = type, stringsAsFactors = FALSE)
   old <- if (file.exists(file)) utils::read.csv(file, colClasses = "character") else row[0, ]
+  for (col in setdiff(names(row), names(old))) old[[col]] <- rep(NA_character_, nrow(old))  # older manifests
+  for (col in setdiff(names(old), names(row))) row[[col]] <- NA_character_                  # extra columns
   old <- old[old$handle != handle, , drop = FALSE]        # upsert by handle
-  out <- rbind(old, row); out <- out[order(out$handle), ]
+  out <- rbind(old, row[names(old)]); out <- out[order(out$handle), ]
   utils::write.csv(out, file, row.names = FALSE)
   invisible(value)                                         # returns value -> wrap it around the number
 }
+if (!exists("%||%")) `%||%` <- function(a, b) if (is.null(a)) b else a
 
 # usage --- record AND use in one line, so the manifest cannot diverge from the paper:
 acme_fear <- pin_record("acme_fear", round(fit$acme, 3),
@@ -93,8 +100,29 @@ acme_fear <- pin_record("acme_fear", round(fit$acme, 3),
                         type   = "coef")
 ```
 
-(Pass `script` explicitly for reliability; `this.path::this.path()` can auto-detect it. `value_raw` and
-`type` are optional in v0.)
+(Inside a knit, `script` and `chunk` fill themselves in. In a standalone script, pass `script`
+explicitly; `this.path::this.path()` can auto-detect it. `value_raw` and `type` are optional in v0.)
+
+## Retired rows: the manifest only grows
+
+`pin_record()` replaces a row by handle and never deletes one, because a knit cannot rewrite the whole
+file without erasing pins from external scripts that did not run. The cost: a pin a script stops making
+keeps its last value, and the checker resolves it with no warning. On Overleaf, where the manifest is
+the only source, that is a stale number in the paper.
+
+`check_pins.py` reports these rows after every check (it never fails the build over them):
+
+- **Probably superseded.** The row is more than an hour older than the newest row from the same
+  producer (`script` + `chunk`), so the producer ran again and did not re-record it. Without a `chunk`
+  column the producer is the script alone, and a cached chunk that did not re-run can look superseded.
+- **Producer not found.** The `script` path does not exist.
+- **Cited nowhere live.** No `\pin`, `pin("...")`, or `\Sexpr` outside a comment uses the key. Often
+  normal: a project may record every table cell and cite a few in prose.
+
+A superseded or producer-not-found row that prose still cites is listed first: the paper may be citing a
+dead value. `--orphans` lists every row; `--prune` deletes the superseded and producer-not-found rows
+that nothing cites and leaves every other line of the file untouched. Pass every file that uses the
+manifest (`--also-cites` for scripts that read it directly), or rows still in use can go.
 
 ## Optional: the human-readable view (generated, never edited)
 
@@ -118,8 +146,8 @@ v    <- stats::setNames(prov$value, prov$handle)
 - Don't refactor the analysis --- just add `pin_record()` calls where numbers are finalized.
 - Commit the CSV to git (it is tiny) so a knitr/Overleaf build and any collaborator can read it.
 - It's a prototype: the schema can evolve, but keep it **CSV + handle-keyed + script-stamped**.
-- Churn note: `generated` timestamps change every run (proof of freshness, but noisy diffs). Fine for v0;
-  if the noise bites, coarsen it or drop it and lean on `script_version`.
+- Churn note: `generated` timestamps change every run (proof of freshness, but noisy diffs). Keep them:
+  the retired-row report uses them to tell which rows a producer stopped making.
 
 ## Roadmap: the larger project (this spec is step 0)
 

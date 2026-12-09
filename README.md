@@ -62,7 +62,7 @@ says. See [`docs/pin-handle-syntax.md`](docs/pin-handle-syntax.md).
   they render the value and nothing else, so the paper compiles whether or not the provenance is wired up.
 - `scripts/pin_record.R` — record a number + its provenance into `pin_provenance.csv` (the "bibfile for numbers").
 - `scripts/pin_model.R` — register a fitted model's coefficients, SEs, p-values, and N as manifest handles in one call, so claim pins have operands.
-- `scripts/check_pins.py` — the checker: every pinned number and claim against the manifest, plus a count of numbers left unpinned. Python 3, no dependencies.
+- `scripts/check_pins.py` — the checker: every pinned number and claim against the manifest, a count of numbers left unpinned, and a report of manifest rows that look retired (`--orphans` lists them, `--prune` removes them). Python 3, no dependencies.
 - `chunks/` — copy-paste knitr/Sweave chunks:
   - `01-eval-gate.Rnw` — setup chunk that skips heavy analysis chunks where the data is absent (Overleaf).
   - `02-provenance-load.Rnw` — base-R load of `pin_provenance.csv`, defining `pin("handle")`.

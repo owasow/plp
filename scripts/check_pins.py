@@ -53,7 +53,7 @@ Unresolved handles are NOT an error (ladder rung 4): they are recorded and repor
 Pass --strict to fail on them too.
 """
 
-import argparse, ast, csv, math, os, re, sys
+import argparse, ast, csv, datetime, math, os, re, sys
 
 # --- safe evaluation -------------------------------------------------------
 # Rung-3 handles are EVALUATED, so the grammar is a whitelist, not a sandbox around
@@ -243,7 +243,7 @@ def load_manifest(path):
         return env, meta
     with open(path, newline="") as fh:
         for row in csv.DictReader(fh):
-            h = (row.get("handle") or "").strip()
+            h = (row.get("handle") or row.get("key") or "").strip()   # spec says handle; some projects say key
             if not h:
                 continue
             meta[h] = row
@@ -301,12 +301,199 @@ def check_file(path, env, meta):
     return out, live, estimate_undeclared(text)
 
 
+# --- orphan report ---------------------------------------------------------
+# pin_record() upserts by handle and never deletes, so the manifest only grows. A pin a
+# script stops producing keeps its last value and still resolves -- and on the Overleaf
+# path the manifest is the only source, so a stale row resolves with no warning. The
+# manifest is a cache, and this is the check on its rows. It is a REPORT: it never
+# changes the exit code. --prune removes rows that look retired AND that nothing cites.
+#
+# "Cited nowhere" alone is not "retired": a project may record a row for every table
+# cell, and prose cites few of them. A retired row is one its producer has stopped
+# making -- the producer re-ran without re-recording it, or the producer is gone.
+#
+# "Cited" means cited in LIVE text: a citation that survives only in a comment does not
+# keep a row alive, because a comment is exactly where retired prose goes.
+
+_LATEX_EXT = (".tex", ".rnw", ".ltx")
+_CHUNK = re.compile(r"^<<[^\n]*>>=[^\n]*\n.*?^@[^\n]*$"            # Rnw chunk
+                    r"|^```+\s*\{[^\n]*\n.*?^```+[^\n]*$",          # Rmd / qmd code chunk
+                    re.S | re.M)
+_HASH_LINE = re.compile(r"^[ \t]*#.*$", re.M)
+_LATEX_COMMENT = re.compile(r"(?<!\\)%.*")
+_HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
+_PIN_CALL = re.compile(r"\bpin\(\s*[\"']([^\"']+)[\"']")              # \Sexpr{pin("k")}, `r pin("k")`
+
+
+def live_text(text, path):
+    """Drop comments: whole-line # comments inside code chunks; % comments (LaTeX
+    sources) or <!-- --> comments (Markdown sources) in prose."""
+    out, last = [], 0
+    for m in _CHUNK.finditer(text):
+        out.append(("prose", text[last:m.start()]))
+        out.append(("code", m.group(0)))
+        last = m.end()
+    out.append(("prose", text[last:]))
+    latex = path.lower().endswith(_LATEX_EXT)
+    parts = []
+    for kind, t in out:
+        if kind == "code":
+            parts.append(_HASH_LINE.sub("", t))
+        elif latex:
+            parts.append(_LATEX_COMMENT.sub("", t))
+        else:
+            parts.append(_HTML_COMMENT.sub("", t))
+    return "".join(parts)
+
+
+def _expr_names(expr):
+    try:
+        tree = ast.parse(" ".join(expr.split()), mode="eval")
+    except SyntaxError:
+        return set(re.findall(r"[A-Za-z_][A-Za-z0-9_.]*", expr))
+    return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+
+
+def cited_keys(text, path):
+    """Manifest keys a document cites in live text: \\pin second slots (keys, and the
+    names inside = derivations) and pin("key") calls."""
+    t = live_text(text, path)
+    keys = set(_PIN_CALL.findall(t))
+    for _, handle, _ in find_macros(t, "pin"):
+        h = handle.strip()
+        keys |= _expr_names(h[1:]) if h.startswith("=") else {h}
+    return keys
+
+
+def _search_dirs(manifest):
+    """Where a row's `script` path may be relative to: the working directory, the
+    manifest's folder, and each folder above it up to the repository root."""
+    dirs, d = [os.getcwd()], os.path.dirname(os.path.abspath(manifest))
+    while True:
+        dirs.append(d)
+        parent = os.path.dirname(d)
+        if os.path.isdir(os.path.join(d, ".git")) or parent == d:
+            return dirs
+        d = parent
+
+
+def producer_missing(script, dirs):
+    s = (script or "").strip()
+    if not s or s == "NA":
+        return False                       # no producer recorded: nothing to look for
+    if os.path.isabs(s):
+        return not os.path.exists(s)
+    return not any(os.path.exists(os.path.join(d, s)) for d in dirs)
+
+
+def prune_manifest(path, drop):
+    """Remove rows whose key is in `drop`, keeping every other row byte-for-byte (so the
+    git diff shows only the deletions, whatever quoting the writer used)."""
+    text = open(path, newline="").read()
+    buf = []
+
+    def lines():
+        for ln in text.splitlines(keepends=True):
+            buf.append(ln)
+            yield ln
+
+    reader = csv.reader(lines())
+    header = next(reader)
+    col = header.index("handle") if "handle" in header else header.index("key")
+    kept, gone = ["".join(buf)], 0
+    buf.clear()
+    for rec in reader:
+        raw = "".join(buf)
+        buf.clear()
+        if rec and rec[col].strip() in drop:
+            gone += 1
+        else:
+            kept.append(raw)
+    with open(path, "w", newline="") as fh:
+        fh.write("".join(kept))
+    return gone
+
+
+def _stamp(row):
+    try:
+        return datetime.datetime.strptime((row.get("generated") or "").strip(), "%Y-%m-%dT%H:%M:%S%z")
+    except ValueError:
+        return None
+
+
+def superseded(meta, gap=datetime.timedelta(hours=1)):
+    """Rows their producer has re-run past without re-recording. Each run of a chunk (or
+    script) re-stamps every pin it makes, so a row more than `gap` older than the newest
+    row from the same producer was not made on that producer's latest run. The producer
+    is script + chunk when the manifest has a chunk column, else script alone (coarser:
+    a cached chunk that did not re-run can then look superseded). Heuristic, so the
+    report says "probably"."""
+    newest, prod = {}, {}
+    for h, row in meta.items():
+        script = (row.get("script") or "").strip()
+        t = _stamp(row)
+        if not script or script == "NA" or t is None:
+            continue
+        prod[h] = (script, (row.get("chunk") or "").strip())
+        newest[prod[h]] = max(newest.get(prod[h], t), t)
+    return {h for h, p in prod.items() if newest[p] - _stamp(meta[h]) > gap}
+
+
+def orphan_report(meta, cited, manifest, show, prune):
+    dirs = _search_dirs(manifest)
+    uncited = {h for h in meta if h not in cited}
+    gone = {h for h, row in meta.items() if producer_missing(row.get("script"), dirs)}
+    stale = superseded(meta)
+    retired = (gone | stale) & uncited                  # what --prune removes
+    live_stale = (gone | stale) & cited                 # the dangerous case: prose cites a dead row
+    print(f"\nmanifest: {len(meta)} row{'' if len(meta) == 1 else 's'};  {len(stale)} probably superseded"
+          f" (producer re-ran without re-recording);  {len(gone)} whose producer was not found;"
+          f"  {len(uncited)} cited nowhere live")
+    if live_stale:
+        print(f"  {len(live_stale)} of the superseded or producer-not-found rows are STILL CITED  <-- see below")
+    if not show and not prune and (retired or len(uncited) > len(retired)):
+        print("  (--orphans lists them; --prune removes superseded or producer-not-found rows nothing cites)")
+
+    def row_line(h):
+        r = meta[h]
+        where = (r.get("script") or "").strip() + (":" + r["chunk"].strip() if (r.get("chunk") or "").strip() else "")
+        return f"  {h}  [{where}  {(r.get('generated') or '').strip()}]"
+
+    if live_stale:
+        print(f"\nSTILL CITED but superseded or producer not found ({len(live_stale)}) -- the prose may be citing a dead value:")
+        for h in sorted(live_stale):
+            print(row_line(h))
+    if show or prune:
+        if retired:
+            print(f"\nretired: superseded or producer not found, cited nowhere live ({len(retired)}):")
+            for h in sorted(retired):
+                print(row_line(h) + ("   producer not found" if h in gone else ""))
+        rest = sorted(uncited - retired)
+        if rest:
+            print(f"\ncited nowhere live, still produced ({len(rest)}) -- often normal (a table cell's"
+                  f" provenance row); kept by --prune:")
+            for h in rest:
+                print(row_line(h))
+    if prune and retired:
+        n = prune_manifest(manifest, retired)
+        print(f"\npruned {n} retired rows from {manifest}  (review with git diff)")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Verify pinned numbers against the manifest.")
     ap.add_argument("files", nargs="+")
     ap.add_argument("--manifest", default="pin_provenance.csv")
     ap.add_argument("--strict", action="store_true",
                     help="also exit nonzero on unresolved handles")
+    ap.add_argument("--orphans", action="store_true",
+                    help="list manifest rows that look retired (producer re-ran without them, or is "
+                         "gone) and rows cited nowhere live")
+    ap.add_argument("--prune", action="store_true",
+                    help="delete retired rows that nothing cites (implies --orphans); pass EVERY file "
+                         "that cites the manifest, or rows still in use can go")
+    ap.add_argument("--also-cites", nargs="+", default=[], metavar="FILE",
+                    help="more files that use manifest keys (e.g. a script that reads the manifest "
+                         "directly); a quoted key in their live text counts as a citation")
     a = ap.parse_args()
 
     env, meta = load_manifest(a.manifest)
@@ -314,12 +501,19 @@ def main():
         print(f"note: no manifest at {a.manifest} -- every handle will read as unresolved\n",
               file=sys.stderr)
 
-    recs, live, undecl = [], 0, 0
+    recs, live, undecl, cited = [], 0, 0, set()
     for f in a.files:
         if not os.path.exists(f):
             sys.exit(f"cannot read {f}")
         r, l, u = check_file(f, env, meta)
         recs += r; live += l; undecl += u
+        cited |= cited_keys(open(f, encoding="utf-8", errors="replace").read(), f)
+    for f in a.also_cites:
+        if not os.path.exists(f):
+            sys.exit(f"cannot read {f}")
+        t = live_text(open(f, encoding="utf-8", errors="replace").read(), f)
+        cited |= {h for h in meta if re.search(r"[\"']" + re.escape(h) + r"[\"']", t)}
+        cited |= cited_keys(t, f)
 
     bad = [r for r in recs if r["kind"] == "MISMATCH"]
     unres = [r for r in recs if r["kind"] in ("unresolved", "unparseable")]
@@ -377,6 +571,9 @@ def main():
         print(f"\nCONFLICTING-LITERAL ({len(conflicts)}):  one handle, two different values")
         for h, vals in conflicts.items():
             print(f"  {h}: {sorted(str(v) for v in vals)}")
+
+    if meta:
+        orphan_report(meta, cited, a.manifest, a.orphans, a.prune)
 
     if bad or conflicts:
         sys.exit(1)
