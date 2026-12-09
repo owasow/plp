@@ -83,6 +83,10 @@ computer. Numbers can be computed live.
 coauthor's laptop. It reads the manifest and committed tables and figures instead of
 running the analysis.
 
+**clean build.** A warm build from scratch: clear every cache, run every chunk, and run every
+external script, so every value is recomputed and every manifest row is re-recorded. Rows a
+clean build doesn't re-record are retired.
+
 **cache.** A saved result, such as a fitted model, reused instead of recomputed. A cache is a
 stored stand-in for a live computation, so it can go stale like a typed number.
 
