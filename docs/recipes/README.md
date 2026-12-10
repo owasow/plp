@@ -132,3 +132,31 @@ New candidates:
   already a float, never wrap its `\input` in `{table}`; every `kbl()` writing a shared table passes
   `label=` explicitly; a `\pin` in a captions file is never repinned, so captions that quote numbers
   are templates filled at table-write time; p-value pins carry their operator (`\pin{= .017}{key}`).
+
+Added by the same sweep from performing_race (`notes/plp_lessons.md`, F1a–F10; a hand-edited `.tex`
+with no knit step, half of whose reported numbers are other people's):
+
+- **Pin the number, assert the map** — a pin certifies that a number came from the code at a version; it
+  certifies nothing about whether the code encodes the world. A hardcoded code→category map that was
+  wrong from code 10 up passed every check (0 mismatched, stable build, output-neutral) and put two
+  wrong figures into a paper under review. Recodes, value labels and crosswalks need three assertions:
+  the map against a literal copy of the codebook; disjointness between categories; a marginal sanity
+  check tied to a known external frequency, which fires loudest. A `factor()` naming fewer levels than
+  the source is a silent recode.
+- **Retrofitting an existing manuscript** (listed above; now has its gates) — a retrofit that touches
+  the `.tex` is output-neutral: `pdftotext` before and after, diff empty. A generator-only change takes
+  the cheaper gate: manifest values byte-identical and the check still clean. Name which gate a change
+  needs. The manifest is not automatically the authority: investigate a disagreement in both
+  directions before either side moves.
+- **Derived-artifact provenance** — a talk, poster, grant summary or press blurb is a hand-kept copy of
+  pinned numbers outside the build. Each quoting unit names the handles it copied
+  (`<!-- pins: card_n_origins=29 -->`), one README line records the manuscript commit the numbers
+  came from, and verification is a grep against the manifest. Twin of hardcode-provenance-comment.
+- **Spec and code items** — a share or gap handle derives its own denominator into the note, never
+  typed (two universes, 21% vs 20%, surfaced on first use); `check_pins.py` should normalize manifest
+  values as it normalizes prose literals (`2,159` in the manifest made three pins unresolved);
+  `script_version` needs a prefix (`git:` / `sha256:`) and a hash fallback when the root is not a
+  repo; and a decision on `generated` stamping: two deployments need value-conditional stamps for the
+  stable-build gate, while the retired-row report depends on unconditional ones (two columns, or
+  producer-replace, resolves it). What "identical" means per format for a clean-build comparison:
+  `.tex` bytes, PDF text, PNG bytes (a PDF carries a creation date).
