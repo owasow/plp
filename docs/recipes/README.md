@@ -78,3 +78,57 @@ duty and the vendoring rule visible to every future session in that project.
 - **Retrofitting an existing manuscript** — finding the hand-typed numbers to pin.
 - **The round-trip drift check** — the build flags a pinned value that no longer matches its source.
 - **Figures** — largely covered by single-source-of-artifact; a short figure-specific recipe if it earns one.
+
+Added by the 2026-12-10 sweep of black_education (triage and provenance in the hub's
+`notes/lesson_sweep_2026-12-10.md`; origin entries dated in that project's `notes/plp_lessons.md`):
+
+- **Cached results that cannot lie** — `cached(name, inputs, {code})`: every saved result carries a
+  fingerprint of its inputs and producing code; reads are fresh / stale (fail loudly or rebuild) /
+  missing (rebuild); a `source_fingerprint` manifest column lets the check say "pin resolves, source
+  artifact stale"; frozen constants proven bit-exact (`sprintf("%a")`). Doctrine already in the
+  Resources overview and `rds_cache_heavy_chunks.txt`. Gated on first use in black_education.
+- **The clean build as audit** — four tests and when to run them: cold knit; from-raw rebuild with a
+  column-level diff against the backup; the set of `\includegraphics` targets identical cold and warm;
+  manifest non-empty at the end. Stochastic data-prep steps removed or reported with their spread.
+- **The rewrite phase** — repin keeps each literal's decimals and separators and lists sign flips, then
+  the *words* around every drifted handle are read before trusting the build ("SD", "threefold", units);
+  `pin_diff` between two source versions reports dropped pins, reworded claims, hand-edited literals;
+  a claim's `note` is the exact sentence it licenses. Tools exist in black_education
+  (`pin_relock_csv.py`, `pin_diff.py`); port as `scripts/repin.py` and `scripts/pin_diff.py`.
+- **Safe partial pipeline reruns** — back up, rerun, column-diff ("only the columns I meant to change
+  changed"); no env-var default that differs from the project's primary configuration; stamp the
+  configuration on the artifact and assert it at knit; set the chunk cache aside after any input change.
+- **Checker and recorder changes, not recipes** (for a kit code session): validate the manifest on every
+  read and refuse a damaged file; follow `\input{}` / `\@@input` for pins and citations, and refuse to
+  prune while any cited-file scan is incomplete; run the mismatch scan on live text only (skip `% OLD`
+  lines and `\iffalse…\fi`); resolve text-valued claim handles instead of reporting them unresolved;
+  `--prune` under the lock with temp-then-rename; warn when a producing script changed after its rows
+  were recorded; replace manifest rows by producer (lazy, atomic at end of run, duplicate keys an error).
+
+Added by the same sweep from the emotions paper (`UCHV .../notes/plp_lessons.md`, open lessons and
+entries of 2026-10-23 and 2026-11-06). Three corroborate the black_education items above and are
+folded into them: a frame cache named by a key from its inputs plus a results file the document loads
+under a fast flag, with a visible "Full render / Fast render: loaded from results computed <time>
+(inputs <key>, commit <sha>)" line (→ cached results); `pin_inject.R` as a repin tool, with the
+no-nested-pins rule and skipping the second knit when the injector changed nothing (→ the rewrite
+phase); a `script` argument that must be a LITERAL path, since a session global re-acquires the
+wrong file at knit time (→ checker lint: a row's producer must contain a pin call for its handle).
+New candidates:
+
+- **A second document in one repo** — one manifest with prefixed handles; the build takes the document
+  name; table writers parameterized by destination; source another document's pipeline only under a
+  no-emit guard; captions in a shared file are position-neutral (`\ref`, never "in the appendix").
+- **Two-check release** — before results leave the project, a blind re-implementation from the data
+  and a written design only, and an adversarial review of the code briefed to assume it wrong. The
+  replication cannot see a wrong summary of right numbers; the review cannot establish that the
+  numbers are right.
+- **Rerun on an alternative frame** — evaluate the unchanged chunks in a seeded environment holding
+  the alternative data; guard self-loading lines; mask frame-size anchors for the alternative pass;
+  one set of model definitions yields the two-column comparison.
+- **Strict mode for `plp.sty`** — `\DeclarePin{handle}` per manifest row and a mode in which `\pin`
+  renders only a declared handle; the kit's LAX/STRICT distinction exists in prose, not in macros.
+- **Gotchas for [externalizing tables](externalizing-tables.md)**, ready to add: a GENERATED banner on
+  every emitted `.tex` (Overleaf's SyncTeX drops a coauthor inside the artifact); a kable table is
+  already a float, never wrap its `\input` in `{table}`; every `kbl()` writing a shared table passes
+  `label=` explicitly; a `\pin` in a captions file is never repinned, so captions that quote numbers
+  are templates filled at table-write time; p-value pins carry their operator (`\pin{= .017}{key}`).
