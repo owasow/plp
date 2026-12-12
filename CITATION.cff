@@ -1,0 +1,34 @@
+# Citation metadata for the kit. GitHub reads this file for the "Cite this repository"
+# button; Zenodo reads it when archiving a release. The paper, when out, goes under
+# preferred-citation so that citing the paper is the default and the kit is the fallback.
+cff-version: 1.2.0
+message: >-
+  If you use this kit, please cite it. Once the accompanying paper is published,
+  cite the paper (it will be listed here under preferred-citation).
+type: software
+title: "Cite Your Numbers: a kit for pragmatic literate programming"
+abstract: >-
+  Bind each number in a paper's prose to the script that produced it, and check it on
+  every build. A pin, \pin{value}{key}, prints the value and names its key; a manifest
+  (one CSV row per reported number: value, producing script, script version, source,
+  timestamp) is the reference list; a checker compares every pin and claim against the
+  manifest. Works with LaTeX and Overleaf, Rnw, Quarto, and R Markdown, with coauthors
+  who do not run code, and without the data present at build time.
+authors:
+  - family-names: Wasow
+    given-names: Omar
+    orcid: https://orcid.org/0000-0002-1104-4610
+    affiliation: University of California, Berkeley
+repository-code: https://github.com/owasow/plp
+url: https://citeyournumbers.org
+version: 0.3.0
+date-released: 2026-12-09
+keywords:
+  - reproducibility
+  - literate programming
+  - provenance
+  - LaTeX
+  - Overleaf
+  - knitr
+  - Quarto
+  - scientific writing
