@@ -1,0 +1,3 @@
+# Serve the AI entry file as text so browsers display it instead of downloading it.
+AddType text/plain .md
+AddDefaultCharset utf-8

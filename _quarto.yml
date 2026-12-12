@@ -6,6 +6,7 @@ project:
   output-dir: _site
   resources:
     - START.md
+    - .htaccess
   render:
     - index.qmd
     - README.md
