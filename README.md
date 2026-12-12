@@ -46,7 +46,7 @@ From most live to least:
 
 | form | how | needs | when |
 |---|---|---|---|
-| **LIVE** | `` `r round(mean(x),2)` `` (Rmd/Quarto) / `\Sexpr{...}` (Rnw) | the data | you're at home with the data present |
+| **LIVE** | `` `r round(mean(x),2)` `` (Rmd/Quarto) / `\Sexpr{...}` (Rnw) | the data | you're on your laptop with the data present |
 | **WARM** | `` `r pin("mean_x")` `` / `\Sexpr{pin("mean_x")}` | the manifest | a light build (Overleaf) that can't run the analysis |
 | **PIN** | `\pin{3.24}{mean_x}` | nothing (pure LaTeX) | Overleaf, any text editor, submission: the value is visible *and* checkable in the source |
 | **HARDCODE** | `\hardcode{0.05}{alpha}` | nothing | a deliberate, unlinked constant (greppable) |
