@@ -84,8 +84,9 @@ says. See [`docs/pin-handle-syntax.md`](docs/pin-handle-syntax.md).
 
 ## The manifest (`pin_provenance.csv`)
 
-One row per reported number: `handle, value, note, script, script_version, source, generated`. Plain
-CSV, so R / Python / Stata / knitr / a spreadsheet / a human all read it, and git diffs answer "why
+One row per reported number: `handle, value, note, script, chunk, script_version, source, generated`
+(`chunk` is the knitr chunk label when the row was written inside a knit, empty otherwise; `script`
+plus `chunk` names the row's producer). Plain CSV, so R / Python / Stata / knitr / a spreadsheet / a human all read it, and git diffs answer "why
 did this number move?" Full spec: [`docs/provenance-file-spec.md`](docs/provenance-file-spec.md).
 
 ## Recipes & the write-back workflow

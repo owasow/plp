@@ -1,2 +1,2 @@
-"handle","value","note","script","script_version","source","generated","type"
-"mean_x","3.24","Mean of the sample outcome","examples/minimal/analysis.R","731b91c","simulated in analysis.R (set.seed(1))","2026-07-30T08:31:37-0700","mean"
+"handle","value","note","script","chunk","script_version","source","generated","type"
+"mean_x","3.24","Mean of the sample outcome","examples/minimal/analysis.R",NA,"4483aca","simulated in analysis.R (set.seed(1))","2026-12-12T10:13:59-0800","mean"
