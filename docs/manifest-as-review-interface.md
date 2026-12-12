@@ -1,4 +1,7 @@
-# The manifest as a review interface (v0, draft — 2026-08-07)
+# The manifest as a review interface
+
+**Status.** Draft argument, not a recipe. Written 2026-08-07, revised 2026-12-07. No referee or
+replicator has yet used a shipped manifest this way; the case below is why they could.
 
 > Every other document in this kit is written from the author's seat: bind your numbers so
 > **you** don't drift. This one is written from the reader's seat. The claim is that
