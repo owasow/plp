@@ -15,6 +15,16 @@ The GitHub repo, [owasow/plp](https://github.com/owasow/plp), is the single sour
 for the macros, scripts, and recipes. Projects copy out of it, and lessons learned in projects migrate
 back into it.
 
+## One-prompt start
+
+Paste this into Claude Code, Codex, Cursor, or a chat with your draft attached:
+
+> Read https://citeyournumbers.org/START.md and follow it for the draft in this project. If a link fails to open, retry it and open the linked files directly; do not stop after one error.
+
+[`START.md`](START.md) tells the assistant what the kit is, which situation it is in (an agent
+inside your project, a chat with a pasted draft, or a question), and how to run the first check
+without editing anything. It proposes pins; you approve them.
+
 ## Pick your setup
 
 Every path shares two pieces: a **manifest** (`pin_provenance.csv`, one row per reported number,

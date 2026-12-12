@@ -43,6 +43,14 @@ One line defines the macro. It is inert LaTeX, so the manuscript compiles on a c
 - **"My results are words and numbers, and words go stale too."** "Not supported," "significant," "all six": pin the words to a check the script can run, and the build fails when the check does. The build tests the check, not the wording, so write the check to say exactly what the sentence says. See [how claim pins work](docs/pin-handle-syntax.md#what-rung-3-catches-and-what-it-does-not) and the [claim manifest spec](docs/claim-manifest-spec.md).
 - **"I never want to be the author of the wrong number."** All nine jobs above serve this one.
 
+## One-prompt start
+
+Have an AI assistant try it on a current draft. Paste this into Claude Code, Codex, Cursor, or a chat with the draft attached:
+
+> Read https://citeyournumbers.org/START.md and follow it for the draft in this project. If a link fails to open, retry it and open the linked files directly; do not stop after one error.
+
+The assistant reads [START.md](START.md), runs the checker on your prose without changing anything, and proposes the first pins for you to approve.
+
 ## Pick your setup
 
 None of this requires literate programming or a new editor. Find the line that matches how you work now.

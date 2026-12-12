@@ -4,6 +4,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - START.md
   render:
     - index.qmd
     - README.md
