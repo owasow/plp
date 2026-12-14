@@ -3,7 +3,7 @@
 **Question.** My document builds two ways — *warm* (runs the analysis) and *cold/static* (renders
 committed artifacts, no data). How do I keep the two modes from silently producing different output?
 
-**Status.** Promoted from the *black_education* deployment (2026-07-30).
+**Status.** Promoted from the first adopting project (2026-07-30).
 
 ## The invariant
 
@@ -52,6 +52,5 @@ construction*.
 
 ## Provenance
 
-Migrated from: black_education @ `0326a88` (fix), `d922f22` (refactor). Write-up in the paper repo:
-`notes/static_build_worked_example.md` (postscript + silent-substitution tax #9). First promoted:
+Migrated from: the first adopting project (a fix, then a refactor). First promoted:
 2026-07-30. The principle is fully general; the `\end{kframe}` orphan is knitr-LaTeX-specific.

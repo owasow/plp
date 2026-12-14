@@ -22,7 +22,7 @@ folder for reference; they never make the project's *build* depend on it
 |---|---|---|
 | [../START.md](../START.md) | One-prompt start: the file an assistant reads from `https://citeyournumbers.org/START.md`; branches by situation (agent in a project, chat with a pasted draft, question) and runs the first check read-only | hub, 2026-12-12 |
 | [claude_md_block.md](claude_md_block.md) | Install PLP's AI surface into an adopting project's CLAUDE.md — the `library(plp)` move | hub, 2026-08-20 |
-| [minimal-visual-chunks.md](minimal-visual-chunks.md) | Move-only refactor: shrink an `.Rnw`'s visible code to two-line stubs, output-identity gated | emotions-paper, 2026-08-20 |
+| [minimal-visual-chunks.md](minimal-visual-chunks.md) | Move-only refactor: shrink an `.Rnw`'s visible code to two-line stubs, output-identity gated | second adopting project, 2026-08-20 |
 
 ## Candidates (not yet written — awaiting a deployment to earn them)
 

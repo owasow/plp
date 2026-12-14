@@ -5,7 +5,7 @@
 committed `.tex` for the cold `\input` path, DRY-ly, without a fragile global hook that captures and
 strips knitr's framed output?
 
-**Status.** Promoted from the *black_education* deployment (2026-07-30). Supersedes the earlier
+**Status.** Promoted from the first adopting project (2026-07-30). Supersedes the earlier
 speculative draft of this recipe.
 
 ## The pattern: a table is a pinned artifact — the table writes its own file
@@ -71,7 +71,6 @@ never returns knitr's raw framed output (see gotcha 4).
 
 ## Provenance
 
-Migrated from: black_education @ `d922f22` (wrappers) — `code/black_educ_packages.R`, hook in
-`docs/black_education_2026-07-30.Rnw`, project guide `notes/table_style_guide.md`. First promoted:
+Migrated from: the first adopting project (the wrappers and the chunk hook). First promoted:
 2026-07-30. Wrapper names (`star0`/`kable0`) are project-local; the label-as-filename pattern is the
-reusable part. *Second witness (panel-survey `write_paper_table()`) not yet reconciled.*
+reusable part. *Second witness (a second project's `write_paper_table()`) not yet reconciled.*

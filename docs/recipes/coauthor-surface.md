@@ -73,8 +73,6 @@ globals, and custom macros used inside math.
 
 ---
 
-*Provenance: emotions-paper deployment, 2026-08 exhibit-integration sprint —
-stub de-clutter and three-line setup (commits `e1cd0e2`, `ce13d75`, gates
-clean), the `[["set"]]` fix, the math-mode `\pin` fix, and the stale-buffer
-incident (that repo's `notes/DECISIONS.md`, 2026-08-20). Project-side write-up:
-`notes/overleaf_visual_mode_coauthor_surface_2026-08-20.md`.*
+*Provenance: a coauthored paper written on Overleaf (the second adopting project),
+2026-08 — stub de-clutter and three-line setup, the `[["set"]]` fix, the
+math-mode `\pin` fix, and the stale-buffer incident (2026-08-20).*

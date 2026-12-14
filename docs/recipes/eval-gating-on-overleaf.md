@@ -103,6 +103,6 @@ missing file) and confirm nothing you needed went dark.
 
 ---
 
-*Provenance: black_education deployment --- the `opts_hooks`-on-label whitelist that overrides
+*Provenance: the first adopting project --- the `opts_hooks`-on-label whitelist that overrides
 explicit `eval=TRUE` (`chunks/01-eval-gate.Rnw`, commits `93677f6`, `e89b923`) and the
 warm/cold two-path build it gates. Migrated 2026-08-20.*

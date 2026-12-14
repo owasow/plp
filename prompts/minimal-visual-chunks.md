@@ -49,7 +49,6 @@ and the text-diff gate result.
 
 ---
 
-*Provenance: emotions-paper deployment, 2026-08-20 — the prompt that produced
-the stub de-clutter (50 of 62 stubs fully bare, gate clean; commits `e1cd0e2`,
-`ce13d75` in that repo). The `[["set"]]` clause was added after the deployment
+*Provenance: the second adopting project, 2026-08-20 — the prompt that produced
+the stub de-clutter (50 of 62 stubs fully bare, gate clean). The `[["set"]]` clause was added after the deployment
 hit the Visual-mode dollar-sign hazard the same day.*

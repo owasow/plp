@@ -23,7 +23,7 @@ When you migrate an insight back:
 | [Externalizing tables](externalizing-tables.md) | How do I externalize every table to a committed `.tex`, DRY-ly, for a warm/cold dual-mode build? | promoted |
 | [One source per artifact](single-source-of-artifact.md) | How do I keep a warm/cold dual-mode build from silently drifting? | promoted |
 | [Chunk labels as file names](derived-names-as-join-keys.md) | If I name an externalized artifact by its chunk label, am I losing provenance? | promoted |
-| [Formatting for coauthors in Overleaf Visual mode](coauthor-surface.md) | How do I format the canonical `.Rnw` so coauthors in Overleaf Visual mode see prose, not code? | promoted (emotions-paper) |
+| [Formatting for coauthors in Overleaf Visual mode](coauthor-surface.md) | How do I format the canonical `.Rnw` so coauthors in Overleaf Visual mode see prose, not code? | promoted (second adopting project) |
 | [Notes that travel with hand-kept numbers](hardcode-provenance-comment.md) | What should travel with a hand-kept `\hardcode` literal so it can be re-derived? | promoted |
 | [Building on Overleaf without the data](eval-gating-on-overleaf.md) | How do I make one `.Rnw` build both locally and on Overleaf (data absent) --- and why a whitelist hook, not a global `eval` default? | promoted |
 
@@ -60,12 +60,12 @@ lessons uphill:
   projects with
 
   ```sh
-  find ~/Dropbox -name plp_lessons.md -o -name plp_contributions.md
+  find ~ -name plp_lessons.md -o -name plp_contributions.md
   ```
 
   — **both** names, so legacy outboxes and any project installed before the
   rename stay visible. A project can also deploy PLP before it is installed
-  under these conventions (`performing_race` did, 2026-08-28), in which case its
+  under these conventions (one did, 2026-08-28), in which case its
   lessons sit in an ordinary project note and the glob misses them; when the
   sweep learns of such a project, install it first, then sweep.
 
@@ -84,21 +84,20 @@ duty and the vendoring rule visible to every future session in that project.
   two labels swapped and unclustered error bars, reproduced exactly from the archive. Text and table were
   right. See [ROADMAP](../../ROADMAP.md).
 
-Added by the 2026-12-10 sweep of black_education (triage and provenance in the hub's
-`notes/lesson_sweep_2026-12-10.md`; origin entries dated in that project's `notes/plp_lessons.md`):
+Added by the 2026-12-10 lesson sweep, from the first adopting project (a long empirical paper with
+heavy models and a warm/cold build):
 
 - **Cached results that cannot lie** — `cached(name, inputs, {code})`: every saved result carries a
   fingerprint of its inputs and producing code; reads are fresh / stale (fail loudly or rebuild) /
   missing (rebuild); a `source_fingerprint` manifest column lets the check say "pin resolves, source
-  artifact stale"; frozen constants proven bit-exact (`sprintf("%a")`). Doctrine already in the
-  Resources overview and `rds_cache_heavy_chunks.txt`. Gated on first use in black_education.
+  artifact stale"; frozen constants proven bit-exact (`sprintf("%a")`). Waits on first use in that project.
 - **The clean build as audit** — four tests and when to run them: cold knit; from-raw rebuild with a
   column-level diff against the backup; the set of `\includegraphics` targets identical cold and warm;
   manifest non-empty at the end. Stochastic data-prep steps removed or reported with their spread.
 - **The rewrite phase** — repin keeps each literal's decimals and separators and lists sign flips, then
   the *words* around every drifted handle are read before trusting the build ("SD", "threefold", units);
   `pin_diff` between two source versions reports dropped pins, reworded claims, hand-edited literals;
-  a claim's `note` is the exact sentence it licenses. Tools exist in black_education
+  a claim's `note` is the exact sentence it licenses. Tools exist in that project
   (`pin_relock_csv.py`, `pin_diff.py`); port as `scripts/repin.py` and `scripts/pin_diff.py`.
 - **Safe partial pipeline reruns** — back up, rerun, column-diff ("only the columns I meant to change
   changed"); no env-var default that differs from the project's primary configuration; stamp the
@@ -110,8 +109,8 @@ Added by the 2026-12-10 sweep of black_education (triage and provenance in the h
   `--prune` under the lock with temp-then-rename; warn when a producing script changed after its rows
   were recorded; replace manifest rows by producer (lazy, atomic at end of run, duplicate keys an error).
 
-Added by the same sweep from the emotions paper (`UCHV .../notes/plp_lessons.md`, open lessons and
-entries of 2026-10-23 and 2026-11-06). Three corroborate the black_education items above and are
+Added by the same sweep from the second adopting project (a coauthored paper on Overleaf).
+Three corroborate the items above and are
 folded into them: a frame cache named by a key from its inputs plus a results file the document loads
 under a fast flag, with a visible "Full render / Fast render: loaded from results computed <time>
 (inputs <key>, commit <sha>)" line (→ cached results); `pin_inject.R` as a repin tool, with the
@@ -138,7 +137,7 @@ New candidates:
   `label=` explicitly; a `\pin` in a captions file is never repinned, so captions that quote numbers
   are templates filled at table-write time; p-value pins carry their operator (`\pin{= .017}{key}`).
 
-Added by the same sweep from performing_race (`notes/plp_lessons.md`, F1a–F10; a hand-edited `.tex`
+Added by the same sweep from a third adopting project (a hand-edited `.tex`
 with no knit step, half of whose reported numbers are other people's):
 
 - **Pin the number, assert the map** — a pin certifies that a number came from the code at a version; it

@@ -4,7 +4,7 @@
 knitr chunk label instead of typing an explicit `out = "foo.tex"` — am I losing provenance? Is a derived
 name "magic" that hides where the artifact came from?
 
-**Status.** Promoted from the *black_education* deployment (2026-07-30).
+**Status.** Promoted from the first adopting project (2026-07-30).
 
 ## The answer: a derived name is a join-key, not magic
 
@@ -38,5 +38,5 @@ and source together by a name you don't maintain by hand. Pairs with
 
 ## Provenance
 
-Migrated from: black_education @ `23ac859` — project guide `notes/table_style_guide.md` §0. First
+Migrated from: the first adopting project. First
 promoted: 2026-07-30. Fully general.

@@ -36,6 +36,5 @@ On install, also create the two files the block names:
 - `notes/plp_lessons.md` — empty but for a header; the capture target the hub's
   periodic lesson sweep reads.
 
-*Provenance: hub project, 2026-08-20 — distilled from the black_education and
-emotions-paper deployments' propagation friction (each making headway the other
+*Provenance: hub project, 2026-08-20 — distilled from the first two adopting projects' propagation friction (each making headway the other
 couldn't see).*

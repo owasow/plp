@@ -73,6 +73,6 @@ loose literals into an auditable set.
 
 ---
 
-*Provenance: black_education deployment --- ~30 dated `% HARDCODE` tags carrying
+*Provenance: the first adopting project --- ~30 dated `% HARDCODE` tags carrying
 script / tag / date / supersession trails, and the grep-the-tag re-verify checklist run
 after each regeneration. Migrated 2026-08-20.*
