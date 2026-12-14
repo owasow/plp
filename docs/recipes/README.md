@@ -77,7 +77,12 @@ duty and the vendoring rule visible to every future session in that project.
 
 - **Retrofitting an existing manuscript** — finding the hand-typed numbers to pin.
 - **The round-trip drift check** — the build flags a pinned value that no longer matches its source.
-- **Figures** — largely covered by single-source-of-artifact; a short figure-specific recipe if it earns one.
+- **Figures: labels from the key, and figure-table agreement** — derive axis and facet labels from the
+  model's outcome name through a lookup, never from a parallel vector matched by position; draw figure
+  and table from one estimates object, or assert by outcome name that plotted estimates and intervals
+  equal the table's; assert the cluster variable resolved. Specimen (2026-12-14): a published figure with
+  two labels swapped and unclustered error bars, reproduced exactly from the archive. Text and table were
+  right. See [ROADMAP](../../ROADMAP.md).
 
 Added by the 2026-12-10 sweep of black_education (triage and provenance in the hub's
 `notes/lesson_sweep_2026-12-10.md`; origin entries dated in that project's `notes/plp_lessons.md`):

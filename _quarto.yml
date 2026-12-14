@@ -10,6 +10,7 @@ project:
   render:
     - index.qmd
     - README.md
+    - ROADMAP.md
     - docs/*.md
     - docs/*.qmd
     - docs/recipes/README.md
@@ -46,6 +47,8 @@ website:
         href: docs/pre-submission-checklist.qmd
       - text: "Glossary"
         href: docs/glossary.md
+      - text: "Roadmap"
+        href: ROADMAP.md
     right:
       - icon: github
         href: https://github.com/owasow/plp

@@ -162,4 +162,4 @@ values, or use the [pre-submission checklist](docs/pre-submission-checklist.qmd)
 ## Status
 
 Draft, v0.3. The paper carries the argument; this repo is the implementation, filled in as it
-stabilizes. The site at [citeyournumbers.org](https://citeyournumbers.org) is built from this repo. License: TODO (see `LICENSE`).
+stabilizes. The site at [citeyournumbers.org](https://citeyournumbers.org) is built from this repo. What is not here yet, and what comes next: [ROADMAP.md](ROADMAP.md). License: TODO (see `LICENSE`).
