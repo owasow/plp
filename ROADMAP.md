@@ -1,9 +1,41 @@
 # Roadmap
 
 What the kit does not do yet, and what we intend to add. Items come from lessons recorded in
-adopting projects and swept back here; the detailed candidates, with their origin entries, are in
+adopting projects and swept back here, and from people outside those projects who tried the kit; the detailed candidates, with their origin entries, are in
 the [recipe index](docs/recipes/README.md#candidate-recipes-not-yet-written). Order is rough
 priority. Nothing here is promised for a date.
+
+## A self-audit you can run before any setup
+
+**The gap.** The [pre-submission checklist](docs/pre-submission-checklist.qmd) lists ten checks
+drawn from an audit of 200 published articles, but you run them by hand. The audit itself was
+run by an AI assistant following a written rubric, with a second pass that tried to refute each
+flag. That instrument is not in the kit. An author who wants to know "does my paper have one of
+these?" has to do the reading or improvise a prompt.
+
+**Why it comes first.** The first outside person to try the kit works only in Overleaf and ran
+the checker on a paper with no pins. All it could report was a count of unpinned numbers, which
+is a cost with nothing to show for it. A check that returns findings in a few minutes, with no
+setup, is the better place to start. Pinning is what a project adds when the same kind of flag
+keeps coming back, or when the paper will go through many revisions, has coauthors, or depends
+on saved results.
+
+**What to add.**
+
+- *A self-audit prompt.* Point an assistant at your manuscript and supplement. It lists each
+  sentence that disagrees with your own tables, with the quote, the table entry, and the kind of
+  mismatch (significance, magnitude, sign, sample size, rounding).
+- *A second pass that argues the other side.* For each flag, the best case that the sentence
+  is fine: a rounding convention, a named alternative model, an omitted category. In the audit
+  about three in ten substantive flags were refuted this way, and significance flags were the
+  least reliable, so the prompt says so up front.
+- *A short guide to reading the output.* What counts as a real mismatch, what to do with a
+  flag you cannot settle, and which kinds of flag a pin would prevent from recurring.
+
+**Limits to state with it.** A sweep checks the paper once, on the day you run it. It compares
+the text with tables in the same document, so if both came from an older run they agree and the
+sweep passes. Its flags need a person to confirm them. It is meant for checking your own paper
+before submission.
 
 ## Figures: keyed labels, and figures that must agree with their tables
 
