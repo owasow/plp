@@ -202,37 +202,93 @@ def line_of(text, off):
 # --- undeclared-literal heuristic -----------------------------------------
 # ESTIMATED, not exact. Blank out macros, math, comments and the usual
 # non-reported numerals, then count what still looks like a reported number.
+#
+# Two rules learned from an outside user's paper (2026-12):
+#   * A dollar sign is not always math. `\$10 million` is an escaped currency sign, and in
+#     Markdown `$10 million` is currency by pandoc's rule (a closing $ must touch the text
+#     before it and must not be followed by a digit). Reading either as the start of inline
+#     math blanked everything up to the next dollar sign, across paragraphs.
+#   * A result written in words ("about two percentage points") is still a reported number.
+#     It is counted on its own line, since the word scan is looser than the digit scan.
 
-_STRIP = [
-    (re.compile(r"(?<!\\)%.*"), " "),                       # LaTeX comments
-    (re.compile(r"\$\$.*?\$\$", re.S), " "),                # display math
-    (re.compile(r"\$[^$]*\$"), " "),                        # inline math
-    (re.compile(r"\\begin\{(equation|align|table|tabular|figure)\*?\}.*?"
-                r"\\end\{\1\*?\}", re.S), " "),
-    (re.compile(r"\\(pin|hardcode|Sexpr|cite[a-zA-Z]*|ref|label|includegraphics|"
-                r"input|include|usepackage|documentclass|newcommand)"
-                r"\s*(\[[^\]]*\])?(\{[^{}]*\})*"), " "),
-    (re.compile(r"```.*?```", re.S), " "),                  # fenced code
-    (re.compile(r"`[^`]*`"), " "),
-    (re.compile(r"^<<[^\n]*>>=.*?^@", re.S | re.M), " "),   # Rnw chunks (ANCHORED to line-start:
-    #   an unanchored <<.*?>>=.*?@ over-matches stray << / @ in prose and blanks huge spans)
-]
+_BODY = r"(?:\\.|[^$\\\n]|\n(?![ \t]*\n))*?"          # math body: escapes allowed, never across a blank line
+_MATH_DISPLAY = re.compile(r"(?<!\\)\$\$.*?(?<!\\)\$\$", re.S)
+_MATH_TEX = re.compile(r"(?<!\\)\$" + _BODY + r"\$", re.S)
+_MATH_MD = re.compile(r"(?<!\\)\$(?=\S)" + _BODY + r"(?<=\S)\$(?!\d)", re.S)
+_MATH_PAREN = re.compile(r"(?<!\\)\\\(.*?\\\)|(?<!\\)\\\[.*?\\\]", re.S)
+_ENVS = re.compile(r"\\begin\{(equation|align|table|tabular|figure)\*?\}.*?"
+                   r"\\end\{\1\*?\}", re.S)
+_MACROS = re.compile(r"\\(pin|hardcode|Sexpr|cite[a-zA-Z]*|ref|label|includegraphics|"
+                     r"input|include|usepackage|documentclass|newcommand)"
+                     r"\s*(\[[^\]]*\])?(\{[^{}]*\})*")
+_FENCED = re.compile(r"```.*?```", re.S)
+_BACKTICK = re.compile(r"`[^`]*`")
+_RNW_CHUNK = re.compile(r"^<<[^\n]*>>=.*?^@", re.S | re.M)   # ANCHORED to line-start: an
+#   unanchored <<.*?>>=.*?@ over-matches stray << / @ in prose and blanks huge spans
+
+
+def _strip_list(latex):
+    """What to blank before counting. `%` starts a comment only in LaTeX sources; in
+    Markdown it is a percent sign, and comments are <!-- -->."""
+    comment = _LATEX_COMMENT if latex else _HTML_COMMENT
+    inline = _MATH_TEX if latex else _MATH_MD
+    return [_FENCED, _RNW_CHUNK, comment, _MATH_DISPLAY, inline, _MATH_PAREN,
+            _ENVS, _MACROS, _BACKTICK, _ISO_DATE]
+
+
 _NOT_A_RESULT = re.compile(
-    r"^(19|20)\d\d$"        # years
+    r"^(1[5-9]|20)\d\d$"    # years
     r"|^[12]?\d$"           # small integers: counts, table/section numbers
     r"|^0$|^1$|^100$"
 )
+_YEAR = re.compile(r"^(1[5-9]|20)\d\d$")
+_ISO_DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
+# A small integer IS a result when a unit is attached: "3 percent", "\$10 million".
+_UNIT = (r"(?:\\?%|per\s?cent(?:age)?\b|pp\b|million\b|billion\b|trillion\b|thousand\b|"
+         r"times\b|-?fold\b|standard\s+deviations?\b)")
+_UNIT_AFTER = re.compile(r"\s*(?:\\,|~)?\s*" + _UNIT, re.I)
+_NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*\.?\d*(?![\w])")
+
+_W = (r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+      r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|"
+      r"eighty|ninety|hundred|half)")
+_FRAC = r"(?:half|halves|thirds?|quarters?|fifths?|sixths?|tenths?)"
+_WORD_NUMBER = re.compile(
+    r"\b" + _W + r"(?:[- ]" + _W + r")?(?:\s+and\s+a\s+half)?[\s-]+"
+    r"(?:per\s?cent(?:age\s+points?)?|million|billion|trillion|thousand|times|fold|"
+    r"standard\s+deviations?)\b"                                  # "two percentage points"
+    r"|\b(?:a|one|two|three|four)[- ]" + _FRAC + r"\b"            # "one-third", "a quarter"
+    r"|\b" + _W + r"\s+in\s+(?:" + _W + r"|\d+)\b"                # "one in five"
+    r"|\btwice\s+as\b",
+    re.I)
 
 
-def estimate_undeclared(text):
-    for pat, rep in _STRIP:
-        text = pat.sub(rep, text)
-    n = 0
-    for tok in re.findall(r"(?<![\w.])-?\d[\d,]*\.?\d*(?![\w])", text):
-        t = tok.replace(",", "")
-        if not _NOT_A_RESULT.match(t):
-            n += 1
-    return n
+def _blank(m):
+    return re.sub(r"[^\n]", " ", m.group(0))      # keep offsets and line numbers
+
+
+def find_undeclared(text, latex=True):
+    """Return (digits, words): two lists of (offset, token) for numbers in prose that no
+    pin, hardcode or live expression accounts for. ESTIMATED."""
+    for pat in _strip_list(latex):
+        text = pat.sub(_blank, text)
+    digits = []
+    for m in _NUMBER.finditer(text):
+        t = m.group(0).replace(",", "")
+        if _NOT_A_RESULT.match(t):
+            if _YEAR.match(t):
+                continue
+            currency = text[max(0, m.start() - 1):m.start()] == "$"
+            if not (currency or _UNIT_AFTER.match(text, m.end())):
+                continue
+        digits.append((m.start(), m.group(0)))
+    words = [(m.start(), " ".join(m.group(0).split())) for m in _WORD_NUMBER.finditer(text)]
+    return digits, words
+
+
+def estimate_undeclared(text, latex=True):
+    digits, words = find_undeclared(text, latex)
+    return len(digits), len(words)
 
 
 # --- the check -------------------------------------------------------------
@@ -298,7 +354,10 @@ def check_file(path, env, meta):
         out.append(rec)
 
     live = len(re.findall(r"\\Sexpr\s*\{", text))
-    return out, live, estimate_undeclared(text)
+    digits, words = find_undeclared(text, path.lower().endswith(_LATEX_EXT))
+    where = [(path, line_of(text, o), tok, kind)
+             for kind, found in (("number", digits), ("words", words)) for o, tok in found]
+    return out, live, len(digits), len(words), sorted(where)
 
 
 # --- orphan report ---------------------------------------------------------
@@ -494,6 +553,8 @@ def main():
     ap.add_argument("--also-cites", nargs="+", default=[], metavar="FILE",
                     help="more files that use manifest keys (e.g. a script that reads the manifest "
                          "directly); a quoted key in their live text counts as a citation")
+    ap.add_argument("--show-undeclared", action="store_true",
+                    help="list where each estimated undeclared number was found (file:line)")
     a = ap.parse_args()
 
     env, meta = load_manifest(a.manifest)
@@ -501,12 +562,12 @@ def main():
         print(f"note: no manifest at {a.manifest} -- every handle will read as unresolved\n",
               file=sys.stderr)
 
-    recs, live, undecl, cited = [], 0, 0, set()
+    recs, live, undecl, undecl_w, where, cited = [], 0, 0, 0, [], set()
     for f in a.files:
         if not os.path.exists(f):
             sys.exit(f"cannot read {f}")
-        r, l, u = check_file(f, env, meta)
-        recs += r; live += l; undecl += u
+        r, l, u, uw, wh = check_file(f, env, meta)
+        recs += r; live += l; undecl += u; undecl_w += uw; where += wh
         cited |= cited_keys(open(f, encoding="utf-8", errors="replace").read(), f)
     for f in a.also_cites:
         if not os.path.exists(f):
@@ -519,7 +580,7 @@ def main():
     unres = [r for r in recs if r["kind"] in ("unresolved", "unparseable")]
     n = {k: sum(1 for r in recs if r["kind"] == k) for k in
          ("pinned_ok", "derived_ok", "predicate_ok", "hardcode")}
-    total = len(recs) + live + undecl
+    total = len(recs) + live + undecl + undecl_w
 
     # value-based conflicting-literal: one handle pinned with two genuinely different values.
     # Cosmetic formatting (1,346 vs 1{,}346) normalizes away via parse_literal, so only a real
@@ -542,7 +603,7 @@ def main():
     conflicts = {h: v for h, v in by_handle.items() if len(v) > 1}
 
     print(f"{total} reported numbers"
-          f"    [{len(recs) + live} exact, {undecl} estimated]")
+          f"    [{len(recs) + live} exact, {undecl + undecl_w} estimated]")
     print(f"  {live:4d}  live (\\Sexpr)")
     print(f"  {n['pinned_ok']:4d}  pinned to a manifest handle")
     print(f"  {n['derived_ok']:4d}  derived, verified")
@@ -551,12 +612,17 @@ def main():
     print(f"  {len(unres):4d}  unresolved / unparseable")
     print(f"  {n['hardcode']:4d}  declared hardcodes")
     print(f"  {undecl:4d}  undeclared literals   (ESTIMATED -- heuristic scan)")
+    print(f"  {undecl_w:4d}  undeclared, in words  (ESTIMATED -- e.g. 'two percentage points')")
 
     # The composition must reconcile with the total, or the report is exactly the kind
     # of unaudited summary statistic this kit exists to complain about.
-    shown = live + sum(n.values()) + len(bad) + len(unres) + undecl
+    shown = live + sum(n.values()) + len(bad) + len(unres) + undecl + undecl_w
     assert shown == total, f"composition {shown} != total {total} -- report bug"
 
+    if a.show_undeclared and where:
+        print("\nundeclared (ESTIMATED):")
+        for f, ln, tok, kind in where:
+            print(f"  {f}:{ln}  {tok}" + ("   [words]" if kind == "words" else ""))
     if unres:
         print("\nunresolved:")
         for r in unres:

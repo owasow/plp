@@ -44,10 +44,13 @@ author record the gap in `notes/plp_lessons.md`.
    python3 scripts/check_pins.py main.tex sections/*.tex
    ```
 
-2. Report the summary block it prints, verbatim. The checker only counts the floating
-   numbers (the "undeclared literals" line, a heuristic that also catches years and table
-   numbers); you make the list. Read the prose and list the unpinned numbers that report
-   results (not years, labels, or citations), grouped by section.
+2. Report the summary block it prints, verbatim. The two "undeclared" lines count the
+   floating numbers: one for digits, one for results written in words ("about two
+   percentage points"). Both are estimates. Run it again with `--show-undeclared` to see
+   the file and line of each one. That listing is a starting point, and it will include
+   some table numbers and miss some results, so you make the list: read the prose and
+   list the unpinned numbers that report results (not years, labels, or citations),
+   grouped by section.
 
 3. Triage each reported number with the author:
 
